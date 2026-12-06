@@ -1,0 +1,96 @@
+
+<div class="profile-container">
+
+  @if (getStudent(); as student) {
+
+    <mat-card class="student-card">
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-image">
+          <img [src]="student.studentImage" alt="Student Profile">
+        </div>
+
+        <div class="profile-heading">
+          <h2>{{ student.studentName }} {{ student.studentSirname }}</h2>
+          <p>Student Profile</p>
+
+          <span class="status"
+            [class.active]="student.studentIsActive">
+            {{ student.studentIsActive ? 'Active Student' : 'Inactive Student' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Student Information -->
+      <mat-card-content>
+
+        <h3 class="section-title">Personal Information</h3>
+
+        <div class="details-grid">
+
+          <div class="detail-item">
+            <span>Student ID</span>
+            <strong>{{ student.studentId }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Age</span>
+            <strong>{{ student.studentAge }} Years</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Gender</span>
+            <strong>{{ student.gender }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Email Address</span>
+            <strong>{{ student.studentEmail }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Phone Number</span>
+            <strong>{{ student.studentPhone }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Address</span>
+            <strong>{{ student.studentAddress }}</strong>
+          </div>
+
+        </div>
+
+        <!-- Skills -->
+        <h3 class="section-title">Technical Skills</h3>
+
+        <div class="skills-container">
+          @for (skill of student.studentSkill; track skill) {
+            <span class="skill-badge">{{ skill }}</span>
+          } @empty {
+            <span>No skills added</span>
+          }
+        </div>
+
+      </mat-card-content>
+
+      <!-- Actions -->
+      <mat-card-actions class="card-actions">
+        <button mat-raised-button color="primary">
+          Edit Student
+        </button>
+
+        <button mat-raised-button color="warn">
+          Remove Student
+        </button>
+      </mat-card-actions>
+
+    </mat-card>
+
+  } @else {
+    <div class="loading">
+      Loading student details...
+    </div>
+  }
+
+</div>

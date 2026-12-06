@@ -1,0 +1,40 @@
+
+<nav class="navbar">
+  <div class="navbar-container">
+
+    <!-- Logo -->
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">L</span>
+      <span>LMS<span class="logo-highlight">Portal</span></span>
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+    <label for="menu-toggle" class="menu-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <!-- Navigation Links -->
+    <div class="nav-menu">
+      <a routerLink="/" routerLinkActive="active"
+        >Home</a>
+
+      <a routerLink="/student" routerLinkActive="active">Students</a>
+
+      <a routerLink="/courses" routerLinkActive="active">Courses</a>
+
+      <a routerLink="/about" routerLinkActive="active">About</a>
+
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+
+      <div class="nav-actions">
+        <a routerLink="/login" class="login-btn">Login</a>
+        <a routerLink="/register" class="register-btn">Register</a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+<router-outlet></router-outlet>

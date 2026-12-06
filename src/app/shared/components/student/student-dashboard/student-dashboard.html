@@ -1,0 +1,37 @@
+<div class="container mt-4">
+  <h2 class="dashboard-title text-center">Student Dashboard</h2>
+
+  <div class="pagination-container">
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="previousPage()"
+      [disabled]="currentPage() === 0"
+    >
+      Previous
+    </button>
+
+    <span class="page-number"> Page {{ currentPage() + 1 }} / {{ totalPages() }} </span>
+
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="nextPage()"
+      [disabled]="currentPage() >= totalPages() - 1"
+    >
+      Next
+    </button>
+  </div>
+
+  <ul class="list-group">
+    @for (student of getAll(); track student.studentId) {
+      <li class="list-group-item d-flex justify-content-between align-items-center mb-2">
+        <p class="mb-0">{{ student.studentName }} {{ student.studentSirname }}</p>
+
+        <button mat-raised-button color="primary" [routerLink]="['/student', student.studentId]">
+          See Details
+        </button>
+      </li>
+    }
+  </ul>
+</div>
