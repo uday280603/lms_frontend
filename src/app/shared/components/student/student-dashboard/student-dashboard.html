@@ -1,4 +1,7 @@
-<div class="container mt-4">
+<!-- <div class="container mt-4">
+  <div class="row d-flex justify-content-end">
+    <button mat-raised-button routerLink="add">Add Student</button>
+  </div>
   <h2 class="dashboard-title text-center">Student Dashboard</h2>
 
   <div class="pagination-container">
@@ -34,4 +37,100 @@
       </li>
     }
   </ul>
+</div> -->
+
+
+<div class="dashboard-container">
+
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    <div>
+      <h2>Student Dashboard</h2>
+      <p>Manage and view all students</p>
+    </div>
+
+    <button mat-raised-button class="add-btn" routerLink="add">
+      + Add Student
+    </button>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-container">
+    <button
+      mat-raised-button
+      class="page-btn"
+      (click)="previousPage()"
+      [disabled]="currentPage() === 0">
+      Previous
+    </button>
+
+    <span class="page-number">
+      Page {{ currentPage() + 1 }} / {{ totalPages() }}
+    </span>
+
+    <button
+      mat-raised-button
+      class="page-btn"
+      (click)="nextPage()"
+      [disabled]="currentPage() >= totalPages() - 1">
+      Next
+    </button>
+  </div>
+
+  <!-- Student List -->
+  <div class="student-list">
+
+    @for (student of getAll(); track student.studentId) {
+      <div class="student-row">
+
+        <div class="student-info">
+          <div class="student-avatar">
+            <img
+              [src]="student.studentImage"
+              alt="Student Profile"
+              [routerLink]="[student.studentId]"
+            />
+          </div>
+
+          <div class="student-details">
+            <h3>
+              {{ student.studentName }}
+              {{ student.studentSirname }}
+            </h3>
+
+            <span>Student ID: {{ student.studentId }}</span>
+          </div>
+        </div>
+
+        <div class="student-meta">
+          <span class="class-badge">
+            Class {{ student.studentClass }}
+          </span>
+
+          <span class="division-badge">
+            Division {{ student.studentDivision }}
+          </span>
+
+          <span
+            class="status-badge"
+            [class.active]="student.studentIsActive">
+            {{ student.studentIsActive ? 'Active' : 'Inactive' }}
+          </span>
+        </div>
+
+        <button
+          mat-raised-button
+          class="details-btn"
+          [routerLink]="['/student', student.studentId]">
+          See Details
+        </button>
+
+      </div>
+    } @empty {
+      <div class="empty-state">
+        No students found.
+      </div>
+    }
+
+  </div>
 </div>

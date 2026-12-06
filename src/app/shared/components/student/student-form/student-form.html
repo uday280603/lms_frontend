@@ -1,1 +1,112 @@
-<p>student-form works!</p>
+ <mat-card class="col-md-8 offset-md-2 mt-5">
+  <mat-card-content>
+    <form (submit)="onAddStudent($event)">
+      <mat-form-field class="w-100">
+        <mat-label>Name</mat-label>
+        <input type="text" matInput [formField]="studentForm.studentName" />
+      </mat-form-field>
+      <mat-form-field class="w-100">
+        <mat-label>Sirname</mat-label>
+        <input type="text" matInput [formField]="studentForm.studentSirname" />
+      </mat-form-field>
+      <mat-form-field class="w-100">
+        <mat-label>Age</mat-label>
+        <input type="number" matInput [formField]="studentForm.studentAge" />
+      </mat-form-field>
+      <mat-form-field class="w-100">
+        <mat-label>Gender</mat-label>
+        <mat-select matInput [formField]="studentForm.gender">
+          <mat-option value="Male">Male</mat-option>
+          <mat-option value="Female">Female</mat-option>
+          <mat-option value="Other">Other</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="w-100">
+        <mat-label>Image</mat-label>
+        <input type="string" matInput [formField]="studentForm.studentImage" />
+      </mat-form-field>
+      <mat-form-field class="w-100">
+        <mat-label>Phone</mat-label>
+        <input type="string" matInput [formField]="studentForm.studentPhone" />
+      </mat-form-field>
+      <mat-form-field class="w-100">
+        <mat-label>Class</mat-label>
+        <mat-select  [formField]="studentForm.studentClass">
+          <mat-option [value]="1">1</mat-option>
+          <mat-option [value]="2">2</mat-option>
+          <mat-option [value]="3">3</mat-option>
+          <mat-option [value]="4">4</mat-option>
+          <mat-option [value]="5">5</mat-option>
+          <mat-option [value]="6">6</mat-option>
+          <mat-option [value]="7">7</mat-option>
+          <mat-option [value]="8">8</mat-option>
+          <mat-option [value]="9">9</mat-option>
+          <mat-option [value]="10">10</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="w-100">
+        <mat-label>Division</mat-label>
+        <mat-select  [formField]="studentForm.studentDivision">
+          <mat-option value="A">A</mat-option>
+          <mat-option value="B">B</mat-option>
+          <mat-option value="C">C</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="w-100">
+        <mat-label>IsActive</mat-label>
+        <mat-select  [formField]="studentForm.studentIsActive">
+          <mat-option [value]="true">Yes</mat-option>
+          <mat-option [value]="false">No</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="w-100">
+        <mat-label>Address</mat-label>
+        <textarea type="string" matInput [formField]="studentForm.studentAddress"></textarea>
+      </mat-form-field>
+      <mat-form-field class="w-100">
+        <mat-label>Email</mat-label>
+        <input type="string" matInput [formField]="studentForm.studentEmail" />
+      </mat-form-field>
+      @if (!isInEditMode()) {
+        <mat-form-field class="w-100">
+        <mat-label>Password</mat-label>
+        <input type="string" matInput [formField]="studentForm.studentPassword" />
+      </mat-form-field>
+      }
+      <!-- Dynamic Student Skills -->
+      <div class="skill-section">
+        <mat-form-field class="w-100">
+          <mat-label>Enter Student Skill</mat-label>
+
+          <input
+            matInput
+            type="text"
+            [value]="newSkill()"
+            (input)="newSkill.set($any($event.target).value)"
+            placeholder="Example: Angular"
+          />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="button" (click)="addSkill()">
+          Add Skill
+        </button>
+        <div class="skill-list">
+          @for (skill of StudentModel().studentSkill; track $index) {
+            <div class="skill-item">
+              <span>{{ skill }}</span>
+
+              <button mat-button color="warn" type="button" (click)="removeSkill($index)">
+                Remove
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+      @if (!isInEditMode()) {
+        <button mat-raised-button class="w-100" type="submit">Add Data</button>
+      } @else {
+        <button mat-raised-button class="w-100" type="button" (click)="onUpdateStudent()">Update Data</button>
+      }
+    </form>
+  </mat-card-content>
+</mat-card> -->

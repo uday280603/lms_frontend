@@ -8,7 +8,7 @@ export class Snackbar {
   openSnackbar(msg: string) {
     this._snackbar.open(msg, 'Close', {
       horizontalPosition: 'center',
-      verticalPosition: 'top',
+      verticalPosition: 'bottom',
       duration: 3000,
     });
   }

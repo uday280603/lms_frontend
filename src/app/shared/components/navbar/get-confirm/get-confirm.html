@@ -1,0 +1,15 @@
+<mat-card class="confirm-card">
+  <mat-card-content>
+    <p class="confirm-message">{{ message }}</p>
+
+    <div class="confirm-actions">
+      <button mat-raised-button class="yes-btn" (click)="onClose(true)">
+        Yes
+      </button>
+
+      <button mat-raised-button class="no-btn" (click)="onClose(false)">
+        No
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>

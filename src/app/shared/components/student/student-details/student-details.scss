@@ -1,161 +1,382 @@
 
+// .profile-container {
+//   min-height: 100vh;
+//   padding: 40px 20px;
+//   background: #f3f6fc;
+//   display: flex;
+//   justify-content: center;
+//   align-items: flex-start;
+// }
+
+// .student-card {
+//   width: 100%;
+//   max-width: 850px;
+//   overflow: hidden;
+//   border-radius: 18px;
+//   background: #ffffff;
+//   box-shadow: 0 10px 35px rgba(30, 50, 90, 0.12);
+// }
+
+// .profile-header {
+//   display: flex;
+//   align-items: center;
+//   gap: 25px;
+//   padding: 35px;
+//   color: white;
+//   background: linear-gradient(120deg, #1976d2, #7c4dff);
+// }
+
+// .profile-image {
+//   width: 115px;
+//   height: 115px;
+//   flex-shrink: 0;
+//   border: 4px solid white;
+//   border-radius: 50%;
+//   overflow: hidden;
+//   background: #ffffff;
+
+//   img {
+//     width: 100%;
+//     height: 100%;
+//     object-fit: cover;
+//   }
+// }
+
+// .profile-heading {
+//   h2 {
+//     margin: 0 0 8px;
+//     font-size: 25px;
+//     font-weight: 700;
+//   }
+
+//   p {
+//     margin: 0 0 12px;
+//     opacity: 0.85;
+//   }
+// }
+
+// .status {
+//   display: inline-block;
+//   padding: 6px 13px;
+//   border-radius: 20px;
+//   font-size: 12px;
+//   font-weight: 600;
+//   background: #ffebee;
+//   color: #c62828;
+
+//   &.active {
+//     background: #d1fae5;
+//     color: #047857;
+//   }
+// }
+
+// mat-card-content {
+//   padding: 30px !important;
+// }
+
+// .section-title {
+//   margin: 5px 0 20px;
+//   color: #263b63;
+//   font-size: 18px;
+//   font-weight: 700;
+//   border-left: 4px solid #7c4dff;
+//   padding-left: 12px;
+// }
+
+// .details-grid {
+//   display: grid;
+//   grid-template-columns: repeat(2, 1fr);
+//   gap: 18px;
+//   margin-bottom: 35px;
+// }
+
+// .detail-item {
+//   padding: 15px;
+//   border-radius: 10px;
+//   background: #f7f8fc;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 7px;
+
+//   span {
+//     color: #8490a5;
+//     font-size: 13px;
+//   }
+
+//   strong {
+//     color: #26344d;
+//     font-size: 14px;
+//     overflow-wrap: anywhere;
+//   }
+// }
+
+// .skills-container {
+//   display: flex;
+//   flex-wrap: wrap;
+//   gap: 10px;
+//   margin-bottom: 20px;
+// }
+
+// .skill-badge {
+//   padding: 8px 16px;
+//   border-radius: 20px;
+//   color: #5932bd;
+//   background: #eee8ff;
+//   font-size: 13px;
+//   font-weight: 600;
+// }
+
+// .card-actions {
+//   padding: 20px 30px 25px !important;
+//   border-top: 1px solid #edf0f5;
+//   display: flex;
+//   justify-content: space-between;
+// }
+
+// .loading {
+//   padding: 30px;
+//   color: #64748b;
+//   text-align: center;
+// }
+
+// @media (max-width: 600px) {
+//   .profile-header {
+//     flex-direction: column;
+//     text-align: center;
+//     padding: 25px 15px;
+//   }
+
+//   .details-grid {
+//     grid-template-columns: 1fr;
+//   }
+
+//   mat-card-content {
+//     padding: 20px !important;
+//   }
+
+//   .card-actions {
+//     padding: 15px !important;
+//     gap: 10px;
+//   }
+// }
+
+
 .profile-container {
-  min-height: 100vh;
-  padding: 40px 20px;
-  background: #f3f6fc;
+  width: 100%;
+  padding: 24px;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  background: #f1f5f9;
+  box-sizing: border-box;
 }
 
+/* Main Card */
 .student-card {
   width: 100%;
-  max-width: 850px;
+  max-width: 1100px;
+  padding: 0;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #ffffff;
-  box-shadow: 0 10px 35px rgba(30, 50, 90, 0.12);
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.08);
 }
 
+/* Sky Blue Profile Header */
 .profile-header {
   display: flex;
   align-items: center;
-  gap: 25px;
-  padding: 35px;
-  color: white;
-  background: linear-gradient(120deg, #1976d2, #7c4dff);
+  gap: 22px;
+  padding: 25px 30px;
+  background: linear-gradient(120deg, #7dd3fc, #bae6fd);
+  border-bottom: 3px solid #7c3aed;
 }
 
-.profile-image {
-  width: 115px;
-  height: 115px;
-  flex-shrink: 0;
-  border: 4px solid white;
+.profile-image img {
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
-  overflow: hidden;
-  background: #ffffff;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
 }
 
-.profile-heading {
-  h2 {
-    margin: 0 0 8px;
-    font-size: 25px;
-    font-weight: 700;
-  }
-
-  p {
-    margin: 0 0 12px;
-    opacity: 0.85;
-  }
+.profile-heading h2 {
+  margin: 0 0 5px;
+  color: #111827;
+  font-size: 24px;
+  font-weight: 700;
 }
 
+.profile-heading p {
+  margin: 0 0 12px;
+  color: #334155;
+  font-size: 14px;
+}
+
+/* Student Status */
 .status {
   display: inline-block;
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: 20px;
+  background: #fee2e2;
+  color: #b91c1c;
   font-size: 12px;
-  font-weight: 600;
-  background: #ffebee;
-  color: #c62828;
-
-  &.active {
-    background: #d1fae5;
-    color: #047857;
-  }
-}
-
-mat-card-content {
-  padding: 30px !important;
-}
-
-.section-title {
-  margin: 5px 0 20px;
-  color: #263b63;
-  font-size: 18px;
   font-weight: 700;
-  border-left: 4px solid #7c4dff;
-  padding-left: 12px;
 }
 
+.status.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Content Area */
+mat-card-content {
+  padding: 10px 28px 20px !important;
+}
+
+/* Purple Section Heading */
+.section-title {
+  position: relative;
+  margin: 22px 0 14px;
+  padding-left: 12px;
+  border-left: 4px solid #7c3aed;
+  color: #4c1d95;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Four Column Grid */
 .details-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin-bottom: 35px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .detail-item {
+  min-width: 0;
   padding: 15px;
   border-radius: 10px;
-  background: #f7f8fc;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-
-  span {
-    color: #8490a5;
-    font-size: 13px;
-  }
-
-  strong {
-    color: #26344d;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-  }
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  transition: all 0.2s ease;
 }
 
+.detail-item:hover {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  transform: translateY(-2px);
+}
+
+.detail-item span {
+  display: block;
+  margin-bottom: 7px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.detail-item strong {
+  display: block;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Technical Skills */
 .skills-container {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 20px;
 }
 
 .skill-badge {
-  padding: 8px 16px;
+  padding: 7px 15px;
   border-radius: 20px;
-  color: #5932bd;
-  background: #eee8ff;
+  background: #ede9fe;
+  border: 1px solid #c4b5fd;
+  color: #5b21b6;
   font-size: 13px;
   font-weight: 600;
+  transition: 0.2s;
 }
 
+.skill-badge:hover {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+/* Action Buttons */
 .card-actions {
-  padding: 20px 30px 25px !important;
-  border-top: 1px solid #edf0f5;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 28px !important;
+  margin: 0 !important;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
 }
 
-.loading {
-  padding: 30px;
-  color: #64748b;
-  text-align: center;
-}
-
-@media (max-width: 600px) {
-  .profile-header {
-    flex-direction: column;
-    text-align: center;
-    padding: 25px 15px;
+/* Tablet */
+@media (max-width: 900px) {
+  .details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .details-grid {
-    grid-template-columns: 1fr;
+  .profile-container {
+    padding: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .profile-container {
+    padding: 8px;
+  }
+
+  .profile-header {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .profile-image img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .profile-heading h2 {
+    font-size: 18px;
   }
 
   mat-card-content {
-    padding: 20px !important;
+    padding: 8px 14px 16px !important;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .detail-item {
+    padding: 11px;
+  }
+
+  .detail-item strong {
+    font-size: 13px;
+  }
+
+  .section-title {
+    font-size: 15px;
   }
 
   .card-actions {
-    padding: 15px !important;
-    gap: 10px;
+    flex-direction: column;
+    padding: 14px !important;
+  }
+
+  .card-actions button {
+    width: 100%;
   }
 }

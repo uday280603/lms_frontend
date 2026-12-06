@@ -37,8 +37,7 @@ export class StudentDashboard implements OnInit {
     this._studentService.getstudentByPagination(this.currentPage(), this.pageSize()).subscribe({
       next: (res) => {
         this.getAll.set(res.data.content);
-         this.totalPages.set(res.data.totalPages);
-         console.log(this.totalPages());
+        this.totalPages.set(res.data.totalPages);
       },
       error: (err) => {
         console.log(err);
@@ -46,17 +45,17 @@ export class StudentDashboard implements OnInit {
     });
   }
 
- nextPage(): void {
-  if (this.currentPage() < this.totalPages() - 1) {
-    this.currentPage.update(page => page + 1);
-    this.loadStuentsByPagination();
+  nextPage(): void {
+    if (this.currentPage() < this.totalPages() - 1) {
+      this.currentPage.update((page) => page + 1);
+      this.loadStuentsByPagination();
+    }
   }
-}
 
- previousPage(): void {
-  if (this.currentPage() > 0) {
-    this.currentPage.update(page => page - 1);
-    this.loadStuentsByPagination();
+  previousPage(): void {
+    if (this.currentPage() > 0) {
+      this.currentPage.update((page) => page - 1);
+      this.loadStuentsByPagination();
+    }
   }
-}
 }

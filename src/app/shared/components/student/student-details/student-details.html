@@ -1,34 +1,26 @@
-
-<div class="profile-container">
-
+<!-- <div class="profile-container">
   @if (getStudent(); as student) {
-
     <mat-card class="student-card">
-
-      <!-- Profile Header -->
       <div class="profile-header">
         <div class="profile-image">
-          <img [src]="student.studentImage" alt="Student Profile">
+          <img [src]="student.studentImage" alt="Student Profile" />
         </div>
-
         <div class="profile-heading">
-          <h2>{{ student.studentName }} {{ student.studentSirname }}</h2>
+          <h2>
+            {{ student.studentName }}
+            {{ student.studentSirname }}
+          </h2>
           <p>Student Profile</p>
 
-          <span class="status"
-            [class.active]="student.studentIsActive">
+          <span class="status" [class.active]="student.studentIsActive">
             {{ student.studentIsActive ? 'Active Student' : 'Inactive Student' }}
           </span>
         </div>
       </div>
-
-      <!-- Student Information -->
       <mat-card-content>
-
         <h3 class="section-title">Personal Information</h3>
 
         <div class="details-grid">
-
           <div class="detail-item">
             <span>Student ID</span>
             <strong>{{ student.studentId }}</strong>
@@ -37,6 +29,16 @@
           <div class="detail-item">
             <span>Age</span>
             <strong>{{ student.studentAge }} Years</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Class</span>
+            <strong>{{ student.studentClass }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Division</span>
+            <strong>{{ student.studentDivision }}</strong>
           </div>
 
           <div class="detail-item">
@@ -58,7 +60,98 @@
             <span>Address</span>
             <strong>{{ student.studentAddress }}</strong>
           </div>
+        </div>
+        <h3 class="section-title">Technical Skills</h3>
+        <div class="skills-container">
+          @for (skill of student.studentSkill; track skill) {
+            <span class="skill-badge">
+              {{ skill }}
+            </span>
+          } @empty {
+            <span>No skills added</span>
+          }
+        </div>
+      </mat-card-content>
+      <mat-card-actions class="card-actions">
+        <button mat-raised-button color="primary" routerLink="edit">Edit Student</button>
+        <button mat-raised-button color="warn" (click)="onRemoveStudent(student.studentId)">Remove Student</button>
+      </mat-card-actions>
+    </mat-card>
+  } @else {
+    <div class="loading">Loading student details...</div>
+  }
+</div> -->
 
+<div class="profile-container">
+  @if (getStudent(); as student) {
+    <mat-card class="student-card">
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-image">
+          <img [src]="student.studentImage" alt="Student Profile" />
+        </div>
+
+        <div class="profile-heading">
+          <h2>{{ student.studentName }} {{ student.studentSirname }}</h2>
+          <p>Student Profile</p>
+
+          <span class="status" [class.active]="student.studentIsActive">
+            {{ student.studentIsActive ? 'Active Student' : 'Inactive Student' }}
+          </span>
+        </div>
+      </div>
+
+      <mat-card-content>
+
+        <!-- Personal Information -->
+        <h3 class="section-title">Personal Information</h3>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <span>Age</span>
+            <strong>{{ student.studentAge }} Years</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Gender</span>
+            <strong>{{ student.gender }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Phone Number</span>
+            <strong>{{ student.studentPhone }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Address</span>
+            <strong>{{ student.studentAddress }}</strong>
+          </div>
+        </div>
+
+        <!-- Academic Information -->
+        <h3 class="section-title">Academic Information</h3>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <span>Student ID</span>
+            <strong>{{ student.studentId }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Class</span>
+            <strong>{{ student.studentClass }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Division</span>
+            <strong>{{ student.studentDivision }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <span>Email Address</span>
+            <strong>{{ student.studentEmail }}</strong>
+          </div>
         </div>
 
         <!-- Skills -->
@@ -74,23 +167,19 @@
 
       </mat-card-content>
 
-      <!-- Actions -->
       <mat-card-actions class="card-actions">
-        <button mat-raised-button color="primary">
+        <button mat-raised-button color="primary" routerLink="edit">
           Edit Student
         </button>
 
-        <button mat-raised-button color="warn">
+        <button mat-raised-button color="warn"
+          (click)="onRemoveStudent(student.studentId)">
           Remove Student
         </button>
       </mat-card-actions>
 
     </mat-card>
-
   } @else {
-    <div class="loading">
-      Loading student details...
-    </div>
+    <div class="loading">Loading student details...</div>
   }
-
 </div>
