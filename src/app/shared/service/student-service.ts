@@ -37,4 +37,13 @@ export class StudentService {
     let DELETE_API = `${this.BASE_URL}/delete/${studentId}`;
     return this._http.delete<IApiResponse<Istudent>>(DELETE_API);
   }
+
+  searchStudents(field: string, value: string) {
+    return this._http.get<any>(`${this.BASE_URL}/search`, {
+      params: {
+        field: field,
+        value: value,
+      },
+    });
+  }
 }

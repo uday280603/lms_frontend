@@ -1,48 +1,6 @@
-<!-- <div class="container mt-4">
-  <div class="row d-flex justify-content-end">
-    <button mat-raised-button routerLink="add">Add Student</button>
-  </div>
-  <h2 class="dashboard-title text-center">Student Dashboard</h2>
-
-  <div class="pagination-container">
-    <button
-      mat-raised-button
-      color="primary"
-      (click)="previousPage()"
-      [disabled]="currentPage() === 0"
-    >
-      Previous
-    </button>
-
-    <span class="page-number"> Page {{ currentPage() + 1 }} / {{ totalPages() }} </span>
-
-    <button
-      mat-raised-button
-      color="primary"
-      (click)="nextPage()"
-      [disabled]="currentPage() >= totalPages() - 1"
-    >
-      Next
-    </button>
-  </div>
-
-  <ul class="list-group">
-    @for (student of getAll(); track student.studentId) {
-      <li class="list-group-item d-flex justify-content-between align-items-center mb-2">
-        <p class="mb-0">{{ student.studentName }} {{ student.studentSirname }}</p>
-
-        <button mat-raised-button color="primary" [routerLink]="['/student', student.studentId]">
-          See Details
-        </button>
-      </li>
-    }
-  </ul>
-</div> -->
-
 
 <div class="dashboard-container">
 
-  <!-- Dashboard Header -->
   <div class="dashboard-header">
     <div>
       <h2>Student Dashboard</h2>
@@ -54,36 +12,94 @@
     </button>
   </div>
 
-  <!-- Pagination -->
-  <div class="pagination-container">
-    <button
-      mat-raised-button
-      class="page-btn"
-      (click)="previousPage()"
-      [disabled]="currentPage() === 0">
-      Previous
-    </button>
+  <!-- Search Section -->
+  <div class="card w-100 mb-4">
+    <div class="card-body">
+      <div class="row">
 
-    <span class="page-number">
-      Page {{ currentPage() + 1 }} / {{ totalPages() }}
-    </span>
+        <!-- Search Dropdown -->
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Search By</mat-label>
 
-    <button
-      mat-raised-button
-      class="page-btn"
-      (click)="nextPage()"
-      [disabled]="currentPage() >= totalPages() - 1">
-      Next
-    </button>
+            <mat-select
+              [value]="searchField()"
+              (selectionChange)="onSearchFieldChange($event.value)"
+            >
+              <mat-option value="Name">Name</mat-option>
+              <mat-option value="Class">Class</mat-option>
+              <mat-option value="Email">Email</mat-option>
+            </mat-select>
+
+          </mat-form-field>
+        </div>
+
+        <!-- Search Input -->
+        <div class="col-md-8">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Enter search value</mat-label>
+
+            <input
+              matInput
+              type="text"
+              [value]="searchValue()"
+              (input)="onSearchInput($event)"
+              placeholder="Type to search..."
+            />
+
+            <button
+              matSuffix
+              mat-icon-button
+              type="button"
+              aria-label="Clear search"
+              (click)="clearSearch()"
+            >
+              <mat-icon>close</mat-icon>
+            </button>
+
+          </mat-form-field>
+        </div>
+
+      </div>
+    </div>
   </div>
+  @if (!isSearching()) {
+    <div class="pagination-container">
+
+      <button
+        mat-raised-button
+        class="page-btn"
+        (click)="previousPage()"
+        [disabled]="currentPage() === 0"
+      >
+        Previous
+      </button>
+
+      <span class="page-number">
+        Page {{ currentPage() + 1 }} / {{ totalPages() }}
+      </span>
+
+      <button
+        mat-raised-button
+        class="page-btn"
+        (click)="nextPage()"
+        [disabled]="currentPage() >= totalPages() - 1"
+      >
+        Next
+      </button>
+
+    </div>
+  }
 
   <!-- Student List -->
   <div class="student-list">
 
     @for (student of getAll(); track student.studentId) {
+
       <div class="student-row">
 
         <div class="student-info">
+
           <div class="student-avatar">
             <img
               [src]="student.studentImage"
@@ -100,9 +116,11 @@
 
             <span>Student ID: {{ student.studentId }}</span>
           </div>
+
         </div>
 
         <div class="student-meta">
+
           <span class="class-badge">
             Class {{ student.studentClass }}
           </span>
@@ -113,24 +131,31 @@
 
           <span
             class="status-badge"
-            [class.active]="student.studentIsActive">
+            [class.active]="student.studentIsActive"
+          >
             {{ student.studentIsActive ? 'Active' : 'Inactive' }}
           </span>
+
         </div>
 
         <button
           mat-raised-button
           class="details-btn"
-          [routerLink]="['/student', student.studentId]">
+          [routerLink]="['/student', student.studentId]"
+        >
           See Details
         </button>
 
       </div>
+
     } @empty {
+
       <div class="empty-state">
         No students found.
       </div>
+
     }
 
   </div>
+
 </div>
