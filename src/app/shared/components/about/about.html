@@ -1,0 +1,238 @@
+
+<div class="about-page">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+
+    <div class="hero-content">
+
+      <span class="section-tag">
+        <mat-icon>school</mat-icon>
+        ABOUT OUR LMS
+      </span>
+
+      <h1>
+        Welcome To Our
+        <span>LMS Portal</span>
+      </h1>
+
+      <h3>Learn Today, Lead Tomorrow</h3>
+
+      <p>
+        Our Learning Management System is a modern digital
+        platform designed to make education simple, accessible
+        and engaging for everyone.
+      </p>
+
+      <button mat-raised-button color="primary"
+              routerLink="/courses" class="hero-btn">
+        Explore Courses
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+
+    </div>
+
+    <div class="hero-image">
+
+      <div class="image-background"></div>
+
+      <img
+        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900"
+        alt="Students learning">
+
+      <div class="floating-card">
+        <mat-icon>auto_stories</mat-icon>
+        <div>
+          <strong>Smart Learning</strong>
+          <small>Build Your Future</small>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT SECTION -->
+  <section class="intro-section">
+
+    <div class="section-heading">
+      <span>WHO WE ARE</span>
+      <h2>Education For Everyone</h2>
+      <p>Making digital learning better, easier and effective.</p>
+    </div>
+
+    <div class="intro-content">
+
+      <div class="intro-image">
+        <img
+          src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=900"
+          alt="Students in classroom">
+      </div>
+
+      <div class="intro-text">
+
+        <h2>Learn Without Limits</h2>
+
+        <p>
+          Our LMS Portal provides an interactive learning
+          environment where students can access educational
+          resources, explore courses and develop valuable skills.
+        </p>
+
+        <p>
+          We believe education should be accessible to everyone.
+          Our platform helps learners study at their own pace.
+        </p>
+
+        <div class="highlight-list">
+
+          @for (item of highlights(); track item) {
+            <div>
+              <mat-icon>check_circle</mat-icon>
+              <span>{{ item }}</span>
+            </div>
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MISSION VISION GOAL -->
+  <section class="mission-section">
+
+    <div class="section-heading">
+      <span>OUR PURPOSE</span>
+      <h2>Our Mission, Vision & Goal</h2>
+      <p>Building a better future through digital education.</p>
+    </div>
+
+    <div class="mission-grid">
+
+      <div class="mission-card">
+        <div class="icon-box blue">
+          <mat-icon>track_changes</mat-icon>
+        </div>
+        <h3>Our Mission</h3>
+        <p>
+          To provide quality education and make learning
+          accessible through modern technology.
+        </p>
+      </div>
+
+      <div class="mission-card">
+        <div class="icon-box purple">
+          <mat-icon>visibility</mat-icon>
+        </div>
+        <h3>Our Vision</h3>
+        <p>
+          To create a smarter learning environment
+          that empowers students to achieve success.
+        </p>
+      </div>
+
+      <div class="mission-card">
+        <div class="icon-box orange">
+          <mat-icon>emoji_events</mat-icon>
+        </div>
+        <h3>Our Goal</h3>
+        <p>
+          To help every learner improve knowledge,
+          skills and confidence.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FEATURES SECTION -->
+  <section class="features-section">
+
+    <div class="section-heading">
+      <span>OUR FEATURES</span>
+      <h2>Why Choose Our LMS?</h2>
+      <p>Everything you need for a better learning experience.</p>
+    </div>
+
+    @if (totalFeatures() > 0) {
+
+      <div class="features-grid">
+
+        @for (feature of features(); track feature.title) {
+
+          <div class="feature-card">
+
+            <div class="feature-icon">
+              <mat-icon>{{ feature.icon }}</mat-icon>
+            </div>
+
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <p class="empty-message">No features available.</p>
+
+    }
+
+  </section>
+
+
+  <!-- STATISTICS SECTION -->
+  <section class="stats-section">
+
+    @for (stat of stats(); track stat.label) {
+
+      <div class="stat-item">
+
+        <mat-icon>{{ stat.icon }}</mat-icon>
+
+        <h2>
+          {{ stat.value }}{{ stat.suffix }}
+        </h2>
+
+        <p>{{ stat.label }}</p>
+
+      </div>
+
+    }
+
+  </section>
+
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+
+    <div>
+      <h2>Start Your Learning Journey Today!</h2>
+      <p>
+        Discover new opportunities and take the next step
+        towards your future.
+      </p>
+    </div>
+
+    <button mat-raised-button
+            routerLink="/courses"
+            class="cta-btn">
+
+      Explore Courses
+      <mat-icon>arrow_forward</mat-icon>
+
+    </button>
+
+  </section>
+
+</div>

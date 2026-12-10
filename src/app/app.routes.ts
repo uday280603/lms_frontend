@@ -1,28 +1,48 @@
+
 import { Routes } from '@angular/router';
+
 import { Home } from './shared/components/navbar/home/home';
 import { StudentDashboard } from './shared/components/student/student-dashboard/student-dashboard';
 import { StudentDetails } from './shared/components/student/student-details/student-details';
 import { StudentForm } from './shared/components/student/student-form/student-form';
 
 export const routes: Routes = [
+
   {
     path: '',
-    component: Home,
+    component: Home
   },
+
   {
     path: 'student',
-    component: StudentDashboard,
+    component: StudentDashboard
   },
+
   {
     path: 'student/add',
-    component: StudentForm,
+    component: StudentForm
   },
+
   {
     path: 'student/:id',
-    component: StudentDetails,
+    component: StudentDetails
   },
+
   {
     path: 'student/:id/edit',
-    component: StudentForm,
+    component: StudentForm
   },
+
+  {
+    path: 'about',
+    loadComponent: () =>
+          import('./shared/components/about/about')
+        .then(c => c.About)
+  },
+
+  {
+    path: '**',
+    redirectTo: ''
+  }
+
 ];
