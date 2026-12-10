@@ -3,15 +3,30 @@
     <form (submit)="onAddStudent($event)">
       <mat-form-field class="w-100">
         <mat-label>Name</mat-label>
-        <input type="text" matInput [formField]="studentForm.studentName" />
+        <input type="text" matInput [formField]="studentForm.studentName"/>
+         @if(studentForm.studentName().touched() && studentForm.studentName().invalid()){
+           @for(error of studentForm.studentName().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+           }
+          }
       </mat-form-field>
       <mat-form-field class="w-100">
         <mat-label>Sirname</mat-label>
         <input type="text" matInput [formField]="studentForm.studentSirname" />
+         @if(studentForm.studentSirname().touched() && studentForm.studentSirname().invalid()){
+           @for(error of studentForm.studentSirname().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+           }
+          }
       </mat-form-field>
       <mat-form-field class="w-100">
         <mat-label>Age</mat-label>
-        <input type="number" matInput [formField]="studentForm.studentAge" />
+        <input type="number" matInput [formField]="studentForm.studentAge"/>
+         @if(studentForm.studentAge().touched() && studentForm.studentAge().invalid()){
+           @for(error of studentForm.studentAge().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+           }
+          }
       </mat-form-field>
       <mat-form-field class="w-100">
         <mat-label>Gender</mat-label>
@@ -20,14 +35,29 @@
           <mat-option value="Female">Female</mat-option>
           <mat-option value="Other">Other</mat-option>
         </mat-select>
+          @if(studentForm.gender().touched() && studentForm.gender().invalid()){
+           @for(error of studentForm.gender().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+           }
+          }
       </mat-form-field>
       <mat-form-field class="w-100">
         <mat-label>Image</mat-label>
-        <input type="string" matInput [formField]="studentForm.studentImage" />
+        <input type="string" matInput [formField]="studentForm.studentImage"/>
+         @if(studentForm.studentImage().touched() && studentForm.studentImage().invalid()){
+           @for(error of studentForm.studentImage().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+           }
+          }
       </mat-form-field>
       <mat-form-field class="w-100">
         <mat-label>Phone</mat-label>
         <input type="string" matInput [formField]="studentForm.studentPhone" />
+         @if(studentForm.studentPhone().touched() && studentForm.studentPhone().invalid()){
+           @for(error of studentForm.studentPhone().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+           }
+          }
       </mat-form-field>
       <mat-form-field class="w-100">
         <mat-label>Class</mat-label>
@@ -43,6 +73,12 @@
           <mat-option [value]="9">9</mat-option>
           <mat-option [value]="10">10</mat-option>
         </mat-select>
+
+        @if(studentForm.studentClass().touched() && studentForm.studentClass().invalid()){
+           @for(error of studentForm.studentClass().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+           }
+          }
       </mat-form-field>
       <mat-form-field class="w-100">
         <mat-label>Division</mat-label>
@@ -51,6 +87,11 @@
           <mat-option value="B">B</mat-option>
           <mat-option value="C">C</mat-option>
         </mat-select>
+        @if(studentForm.studentDivision().touched() && studentForm.studentDivision().invalid()){
+           @for(error of studentForm.studentDivision().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+             }
+          }
       </mat-form-field>
       <mat-form-field class="w-100">
         <mat-label>IsActive</mat-label>
@@ -58,19 +99,39 @@
           <mat-option [value]="true">Yes</mat-option>
           <mat-option [value]="false">No</mat-option>
         </mat-select>
+        @if(studentForm.studentIsActive().touched() && studentForm.studentIsActive().invalid()){
+           @for(error of studentForm.studentIsActive().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+             }
+          }
       </mat-form-field>
       <mat-form-field class="w-100">
         <mat-label>Address</mat-label>
         <textarea type="string" matInput [formField]="studentForm.studentAddress"></textarea>
+        @if(studentForm.studentAddress().touched() && studentForm.studentAddress().invalid()){
+           @for(error of studentForm.studentAddress().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+             }
+          }
       </mat-form-field>
       <mat-form-field class="w-100">
         <mat-label>Email</mat-label>
-        <input type="string" matInput [formField]="studentForm.studentEmail" />
+        <input type="string" matInput [formField]="studentForm.studentEmail"/>
+         @if(studentForm.studentEmail().touched() && studentForm.studentEmail().invalid()){
+           @for(error of studentForm.studentEmail().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+             }
+          }
       </mat-form-field>
       @if (!isInEditMode()) {
         <mat-form-field class="w-100">
         <mat-label>Password</mat-label>
-        <input type="string" matInput [formField]="studentForm.studentPassword" />
+        <input type="string" matInput [formField]="studentForm.studentPassword"/>
+          @if(studentForm.studentPassword().touched() && studentForm.studentPassword().invalid()){
+           @for(error of studentForm.studentPassword().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+             }
+          }
       </mat-form-field>
       }
       <!-- Dynamic Student Skills -->
@@ -85,6 +146,11 @@
             (input)="newSkill.set($any($event.target).value)"
             placeholder="Example: Angular"
           />
+            @if(studentForm.studentSkill().touched() && studentForm.studentSkill().invalid()){
+           @for(error of studentForm.studentSkill().errors();track error){
+             <p class="text-danger">{{error.message}}</p>
+             }
+          }
         </mat-form-field>
 
         <button mat-raised-button color="primary" type="button" (click)="addSkill()">
@@ -98,6 +164,7 @@
               <button mat-button color="warn" type="button" (click)="removeSkill($index)">
                 Remove
               </button>
+              
             </div>
           }
         </div>
@@ -109,4 +176,4 @@
       }
     </form>
   </mat-card-content>
-</mat-card> 
+</mat-card>
