@@ -24,6 +24,11 @@ export const routes: Routes = [
   },
 
   {
+    path: 'teacher/add',
+    loadComponent: () => import('./shared/components/teacher/teacher-form/teacher-form').then((c) => c.TeacherForm),
+  },
+
+  {
     path: 'student/add',
     component: StudentForm,
   },

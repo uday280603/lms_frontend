@@ -1,4 +1,5 @@
 export const environment = {
   production: true,
-  STUDENT_URL: 'http://localhost:8080/student'
+  STUDENT_URL: 'http://localhost:8080/student',
+  TEACHER_URL: 'http://localhost:8080/teacher'
 };
