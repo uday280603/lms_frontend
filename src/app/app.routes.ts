@@ -4,6 +4,7 @@ import { Home } from './shared/components/navbar/home/home';
 import { StudentDashboard } from './shared/components/student/student-dashboard/student-dashboard';
 import { StudentDetails } from './shared/components/student/student-details/student-details';
 import { StudentForm } from './shared/components/student/student-form/student-form';
+import { TeacherDashboard } from './shared/components/teacher/teacher-dashboard/teacher-dashboard';
 import { Contact } from './shared/components/contact/contact';
 
 export const routes: Routes = [
@@ -15,6 +16,11 @@ export const routes: Routes = [
   {
     path: 'student',
     component: StudentDashboard,
+  },
+
+  {
+    path: 'teacher',
+    component: TeacherDashboard,
   },
 
   {
