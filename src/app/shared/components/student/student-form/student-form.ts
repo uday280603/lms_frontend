@@ -9,6 +9,7 @@ import { Istudent, IstudentRequest } from '../../../model/Istudent';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { StudentService } from '../../../service/student-service';
 import { Snackbar } from '../../../service/snackbar';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [
@@ -50,69 +51,41 @@ export class StudentForm implements OnInit {
     studentIsActive: true,
   });
 
-  studentForm = form(this.StudentModel,(path)=>{
-        required(path.studentName,{
-                  message:'student name is required field...!'
-        }) ;
-       minLength(path.studentName,3,{
-                     message:'student name contain atleast 3 characters'
-       });
+  serverErrors = signal<Record<string, string>>({});
+  isSubmitting = signal(false);
+  studentForm = form(this.StudentModel);
 
-       required(path.studentSirname,{
-               message:'student sirname is required field...!'
-       })
-        required(path.studentAge,{
-               message:'student age is required field...!'
-       })
-        required(path.studentEmail,{
-               message:'student email is required field...!'
-       })
-         pattern(path.studentEmail,/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,{
-                message:'please enter a valid email...!'
-         })
+  fieldError(field: string): string | undefined {
+    return this.serverErrors()[field];
+  }
 
-        required(path.studentPassword,{
-               message:'student password is required field...!'
-       })
-        minLength(path.studentPassword,8,{
-               message:'student password must be of 8 characters...!'
-       })
-
-
-       required(path.gender,{
-                 message:'gender is required field..!'
-       });
-
-       required(path.studentPhone,{
-               message:"student phone is required field...!"
-        }) ;
-        maxLength(path.studentPhone,10 ,{
-            message:'student phone  number must be of 10 digits '
-        });
-
-        required(path.studentAddress,{
-                 message:'student address is required field..!'
-       });
-
-       required(path.studentSkill,{
-              message:'student skill is required field...!'
-       }) ;
-        required(path.studentClass, {
-               message:'student class is requried field..!'
-        }) ;
-
-        required(path.studentImage ,{
-              message:'student image is required field...!'
-        })
-
-        required(path.studentDivision,{
-              message:'student division is required field...!'
-        }) ;
-        required(path.studentIsActive,{
-                 message:'student active  is requried field...!'
-        })
-
-  } );
+  private showApiErrors(response: unknown): void {
+    const body = response instanceof HttpErrorResponse ? response.error : response;
+    if (typeof body === 'object' && body !== null) {
+      const payload = body as Record<string, unknown>;
+      const rawErrors = payload['errors'] ?? payload['validationErrors'];
+      if (typeof rawErrors === 'object' && rawErrors !== null) {
+        const mapped: Record<string, string> = {};
+        const fieldNames = new Map(
+          Object.keys(this.StudentModel()).map((name) => [name.toLowerCase(), name]),
+        );
+        for (const [key, value] of Object.entries(rawErrors)) {
+          const message = Array.isArray(value) ? value.join(' ') : value;
+          const field = fieldNames.get(key.split('.').at(-1)!.toLowerCase());
+          if (field && typeof message === 'string') mapped[field] = message;
+        }
+        this.serverErrors.set(mapped);
+      }
+    }
+    const message =
+      typeof body === 'object' && body !== null && 'message' in body &&
+      typeof body.message === 'string'
+        ? body.message
+        : response instanceof HttpErrorResponse
+          ? response.message
+          : 'Please correct the highlighted fields.';
+    this._snackbarService.openSnackbar(message);
+  }
   ngOnInit(): void {
     this._activatedRoute.params.subscribe((params: Params) => {
       const id = params['id'];
@@ -154,17 +127,21 @@ export class StudentForm implements OnInit {
     let STUDENT_OBJ: IstudentRequest = {
       ...this.StudentModel(),
     };
-    if (this.studentForm().invalid()) {
-      this.studentForm().markAsTouched();
-      return;
-    }
+    this.serverErrors.set({});
+    this.isSubmitting.set(true);
     this._studentService.addStudent(STUDENT_OBJ).subscribe({
       next: (res) => {
+        this.isSubmitting.set(false);
+        if (!res.success) {
+          this.showApiErrors(res);
+          return;
+        }
         this._snackbarService.openSnackbar(res.message);
         this._router.navigate(['student']);
       },
       error: (err) => {
-        this._snackbarService.openSnackbar(err.message);
+        this.isSubmitting.set(false);
+        this.showApiErrors(err);
       },
     });
   }
@@ -191,17 +168,21 @@ export class StudentForm implements OnInit {
       ...this.StudentModel(),
       studentId: this.studentId,
     };
-    if (this.studentForm().invalid()) {
-      this.studentForm().markAsDirty();
-      return;
-    }
+    this.serverErrors.set({});
+    this.isSubmitting.set(true);
     this._studentService.updateStudentData(UPDATED_OBJ).subscribe({
       next: (res) => {
+        this.isSubmitting.set(false);
+        if (!res.success) {
+          this.showApiErrors(res);
+          return;
+        }
         this._snackbarService.openSnackbar(res.message);
         this._router.navigate(['student']);
       },
       error: (err) => {
-        this._snackbarService.openSnackbar(err);
+        this.isSubmitting.set(false);
+        this.showApiErrors(err);
       },
     });
   }

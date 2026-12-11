@@ -17,3 +17,33 @@
   background: #e0f2fe;
   border-radius: 8px;
 }
+
+.skill-error {
+  color: #b3261e;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+:host ::ng-deep .server-error {
+  color: #b3261e !important;
+}
+
+:host ::ng-deep .mat-mdc-form-field.server-invalid {
+  --mdc-outlined-text-field-outline-color: #b3261e;
+  --mdc-outlined-text-field-hover-outline-color: #b3261e;
+  --mdc-outlined-text-field-focus-outline-color: #b3261e;
+  --mat-form-field-error-text-color: #b3261e;
+}
+
+:host ::ng-deep .mat-mdc-form-field.server-invalid .mdc-notched-outline__leading,
+:host ::ng-deep .mat-mdc-form-field.server-invalid .mdc-notched-outline__notch,
+:host ::ng-deep .mat-mdc-form-field.server-invalid .mdc-notched-outline__trailing {
+  border-color: #b3261e !important;
+  border-width: 2px !important;
+}
+
+:host ::ng-deep .mat-mdc-form-field.server-invalid .mdc-line-ripple::before,
+:host ::ng-deep .mat-mdc-form-field.server-invalid .mdc-line-ripple::after {
+  border-bottom-color: #b3261e !important;
+  background-color: #b3261e !important;
+}
