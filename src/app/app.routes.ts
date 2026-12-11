@@ -44,6 +44,16 @@ export const routes: Routes = [
   },
 
   {
+    path: 'courses',
+    loadComponent: () => import('./shared/components/course/course-dashboard/course-dashboard').then((c) => c.CourseDashboard),
+  },
+
+  {
+    path: 'teachers',
+    loadComponent: () => import('./shared/components/teacher/teacher-dashboard/teacher-dashboard').then((c) => c.TeacherDashboard),
+  },
+
+  {
     path: 'about',
     loadComponent: () => import('./shared/components/about/about').then((c) => c.About),
   },
