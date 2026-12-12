@@ -1,0 +1,172 @@
+<main class="form-page">
+  <header class="page-banner">
+    <div class="banner-copy">
+      <p class="eyebrow">TEACHER MANAGEMENT <span aria-hidden="true">/</span> NEW PROFILE</p>
+      <h1>Create a new teacher</h1>
+      <p class="banner-description">Add personal and professional details to your teaching team.</p>
+    </div>
+    <div class="teacher-mark" aria-hidden="true">T</div>
+  </header>
+
+  <section class="form-card" aria-labelledby="teacher-form-title">
+    <header class="form-card-header">
+      <div>
+        <span class="form-kicker">NEW TEACHER PROFILE</span>
+        <h2 id="teacher-form-title">Teacher information</h2>
+        <p>Fields marked as required must be completed before you can create the profile.</p>
+      </div>
+      <a class="back-link" routerLink="/teacher">
+        <span aria-hidden="true">←</span> Back to teachers
+      </a>
+    </header>
+
+    <form (submit)="submit($event)" novalidate>
+      <section class="form-section" aria-labelledby="personal-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">01</span>
+          <div>
+            <h3 id="personal-heading">Personal details</h3>
+            <p>Basic identity and account information</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>First name</mat-label>
+            <input matInput autocomplete="given-name" [formField]="teacherForm.teacherName" />
+            @if (teacherForm.teacherName().touched() && teacherForm.teacherName().invalid()) {
+              <mat-error>Enter a name with at least 2 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Surname</mat-label>
+            <input matInput autocomplete="family-name" [formField]="teacherForm.teacherSurname" />
+            @if (teacherForm.teacherSurname().touched() && teacherForm.teacherSurname().invalid()) {
+              <mat-error>Enter a surname with at least 2 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email address</mat-label>
+            <input matInput type="email" autocomplete="email" [formField]="teacherForm.teacherEmail" />
+            @if (teacherForm.teacherEmail().touched() && teacherForm.teacherEmail().invalid()) {
+              <mat-error>Enter a valid email address.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" autocomplete="new-password" [formField]="teacherForm.teacherPassword" />
+            @if (teacherForm.teacherPassword().touched() && teacherForm.teacherPassword().invalid()) {
+              <mat-error>Password is required and must contain at least 8 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone number</mat-label>
+            <input matInput type="tel" autocomplete="tel" [formField]="teacherForm.teacherPhone" />
+            @if (teacherForm.teacherPhone().touched() && teacherForm.teacherPhone().invalid()) {
+              <mat-error>Enter 10 to 15 digits, with an optional leading +.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Gender</mat-label>
+            <mat-select [formField]="teacherForm.teacherGender">
+              <mat-option value="Male">Male</mat-option>
+              <mat-option value="Female">Female</mat-option>
+              <mat-option value="Other">Other</mat-option>
+            </mat-select>
+            @if (teacherForm.teacherGender().touched() && teacherForm.teacherGender().invalid()) {
+              <mat-error>Select a gender.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="professional-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">02</span>
+          <div>
+            <h3 id="professional-heading">Professional details</h3>
+            <p>Teaching background and current profile status</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Highest qualification</mat-label>
+            <input matInput [formField]="teacherForm.teacherQualification" />
+            @if (teacherForm.teacherQualification().touched() && teacherForm.teacherQualification().invalid()) {
+              <mat-error>Enter a qualification with at least 2 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Years of experience</mat-label>
+            <input matInput type="number" step="1" [formField]="teacherForm.teacherExperience" />
+            @if (teacherForm.teacherExperience().touched() && teacherForm.teacherExperience().invalid()) {
+              <mat-error>Enter zero or more whole years of experience.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Specialization</mat-label>
+            <input matInput [formField]="teacherForm.teacherSpecialization" />
+            @if (teacherForm.teacherSpecialization().touched() && teacherForm.teacherSpecialization().invalid()) {
+              <mat-error>Enter a specialization with at least 2 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Profile status</mat-label>
+            <mat-select [formField]="teacherForm.teacherIsActive">
+              <mat-option [value]="true">Active</mat-option>
+              <mat-option [value]="false">Inactive</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="contact-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">03</span>
+          <div>
+            <h3 id="contact-heading">Contact & profile</h3>
+            <p>Address and profile image</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Profile image URL</mat-label>
+            <input matInput type="url" [formField]="teacherForm.teacherImage" />
+            @if (teacherForm.teacherImage().touched() && teacherForm.teacherImage().invalid()) {
+              <mat-error>Enter a valid HTTP or HTTPS image URL.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Address</mat-label>
+            <textarea matInput rows="2" autocomplete="street-address" [formField]="teacherForm.teacherAddress"></textarea>
+            @if (teacherForm.teacherAddress().touched() && teacherForm.teacherAddress().invalid()) {
+              <mat-error>Enter an address with at least 2 characters.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </section>
+
+      @if (submitted() && teacherForm().invalid()) {
+        <p class="form-error" role="alert">Please correct the highlighted fields before continuing.</p>
+      }
+
+      <footer class="form-actions">
+        <a mat-button class="cancel-action" routerLink="/teacher">Cancel</a>
+        <button mat-raised-button class="primary-action" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Creating…' : 'Create Teacher' }}
+        </button>
+      </footer>
+    </form>
+  </section>
+</main>

@@ -19,8 +19,14 @@ export const routes: Routes = [
   },
 
   {
+    path: 'teacher/add',
+    loadComponent: () => import('./shared/components/teacher/teacher-form/teacher-form').then((c) => c.TeacherForm),
+  },
+
+  {
     path: 'teacher',
     component: TeacherDashboard,
+    pathMatch: 'full',
   },
 
   {
@@ -36,6 +42,16 @@ export const routes: Routes = [
   {
     path: 'student/:id/edit',
     component: StudentForm,
+  },
+
+  {
+    path: 'courses',
+    loadComponent: () => import('./shared/components/course/course-dashboard/course-dashboard').then((c) => c.CourseDashboard),
+  },
+
+  {
+    path: 'teachers',
+    loadComponent: () => import('./shared/components/teacher/teacher-dashboard/teacher-dashboard').then((c) => c.TeacherDashboard),
   },
 
   {
