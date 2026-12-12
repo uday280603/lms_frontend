@@ -1,0 +1,52 @@
+<main class="profile-container">
+  @if (loading()) {
+    <p class="message" role="status">Loading teacher details...</p>
+  } @else if (loadError()) {
+    <p class="message error-message" role="alert">Unable to load teacher details. Please try again later.</p>
+  } @else if (notFound()) {
+    <section class="message" role="status">
+      <p>Teacher not found.</p>
+      <a mat-raised-button routerLink="/teachers">Back to Teachers</a>
+    </section>
+  } @else if (teacher(); as item) {
+    <mat-card class="teacher-card">
+      <header class="profile-header">
+        <div class="profile-image">
+          @if (item.teacherImage) {
+            <img [src]="item.teacherImage" [alt]="item.teacherName + ' ' + item.teacherSurname" />
+          } @else {
+            <span class="image-placeholder" aria-hidden="true">{{ item.teacherName.charAt(0) }}</span>
+          }
+        </div>
+
+        <div class="profile-heading">
+          <h1>{{ item.teacherName }} {{ item.teacherSurname }}</h1>
+          <p>Teacher Profile</p>
+          <span class="status" [class.active]="item.teacherIsActive">
+            {{ item.teacherIsActive ? 'Active Teacher' : 'Inactive Teacher' }}
+          </span>
+        </div>
+      </header>
+
+      <mat-card-content>
+        <h2 class="section-title">Teacher Information</h2>
+        <div class="details-grid">
+          <div class="detail-item"><span>Teacher ID</span><strong>{{ item.teacherId }}</strong></div>
+          <div class="detail-item"><span>Gender</span><strong>{{ item.teacherGender }}</strong></div>
+          <div class="detail-item"><span>Email</span><strong>{{ item.teacherEmail }}</strong></div>
+          <div class="detail-item"><span>Phone</span><strong>{{ item.teacherPhone }}</strong></div>
+          <div class="detail-item"><span>Qualification</span><strong>{{ item.teacherQualification }}</strong></div>
+          <div class="detail-item"><span>Experience</span><strong>{{ item.teacherExperience }} years</strong></div>
+          <div class="detail-item"><span>Specialization</span><strong>{{ item.teacherSpecialization }}</strong></div>
+          <div class="detail-item"><span>Address</span><strong>{{ item.teacherAddress }}</strong></div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions class="card-actions">
+        <a mat-raised-button [routerLink]="['/teacher', item.teacherId, 'edit']">Edit</a>
+        <button mat-raised-button type="button" (click)="onRemoveTeacher(item.teacherId)">Delete</button>
+        <a mat-raised-button routerLink="/teachers">Back to Teachers</a>
+      </mat-card-actions>
+    </mat-card>
+  }
+</main>

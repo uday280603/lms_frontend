@@ -1,66 +1,24 @@
-.confirm-card {
-  width: 100%;
-  max-width: 400px;
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
-}
-
-.confirm-card mat-card-content {
-  padding: 25px;
-}
-
 .confirm-message {
   margin: 0;
   color: #0f172a;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.6;
-  text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .confirm-actions {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.yes-btn,
-.no-btn {
-  min-width: 100px;
-  border-radius: 8px !important;
-  font-weight: 600;
-  color: #ffffff !important;
+  gap: 8px;
 }
 
 .yes-btn {
-  background: #0284c7 !important;
-}
-
-.yes-btn:hover {
-  background: #0369a1 !important;
-}
-
-.no-btn {
-  background: #131547 !important;
-}
-
-.no-btn:hover {
-  background: #25295f !important;
+  font-weight: 600;
+  --mdc-filled-button-container-color: #b42318;
+  --mdc-filled-button-label-text-color: #ffffff;
 }
 
 @media (max-width: 480px) {
-  .confirm-card mat-card-content {
-    padding: 20px;
-  }
-
-  .confirm-actions {
-    gap: 10px;
-  }
-
-  .confirm-actions button {
-    flex: 1;
+  .confirm-message {
+    font-size: 15px;
   }
 }

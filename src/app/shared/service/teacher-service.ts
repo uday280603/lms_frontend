@@ -29,4 +29,13 @@ export class TeacherService {
   addTeacher(teacher: IteacherRequest) {
     return this.http.post<IApiResponse<Iteacher>>(`${this.baseUrl}/add`, teacher);
   }
+
+  updateTeacher(teacher: Iteacher) {
+    return this.http.put<IApiResponse<Iteacher>>(`${this.baseUrl}/update/${teacher.teacherId}`, teacher);
+  }
+
+  deleteTeacher(teacherId: number) {
+    return this.http.delete<IApiResponse<Iteacher>>(`${this.baseUrl}/delete/${teacherId}`);
+  }
+
 }

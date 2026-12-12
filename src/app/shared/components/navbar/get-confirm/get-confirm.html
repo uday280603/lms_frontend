@@ -1,15 +1,10 @@
-<mat-card class="confirm-card">
-  <mat-card-content>
-    <p class="confirm-message">{{ message }}</p>
+<h2 mat-dialog-title>Confirm deletion</h2>
 
-    <div class="confirm-actions">
-      <button mat-raised-button class="yes-btn" (click)="onClose(true)">
-        Yes
-      </button>
+<mat-dialog-content>
+  <p class="confirm-message">{{ message }}</p>
+</mat-dialog-content>
 
-      <button mat-raised-button class="no-btn" (click)="onClose(false)">
-        No
-      </button>
-    </div>
-  </mat-card-content>
-</mat-card>
+<mat-dialog-actions align="end" class="confirm-actions">
+  <button mat-button type="button" (click)="onClose(false)">No</button>
+  <button mat-flat-button class="yes-btn" type="button" (click)="onClose(true)">Yes, delete</button>
+</mat-dialog-actions>

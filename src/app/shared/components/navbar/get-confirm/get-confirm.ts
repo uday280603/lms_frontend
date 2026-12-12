@@ -1,10 +1,9 @@
 import { Component, Inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
-  imports: [MatCardModule, MatButtonModule],
+  imports: [MatDialogModule, MatButtonModule],
   selector: 'app-get-confirm',
   styleUrl: './get-confirm.scss',
   templateUrl: './get-confirm.html',

@@ -1,13 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { form, FormField, email, min, minLength, pattern, required, validate } from '@angular/forms/signals';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TeacherService } from '../../../service/teacher-service';
 import { Snackbar } from '../../../service/snackbar';
+import { Iteacher, IteacherRequest } from '../../../model/Iteacher';
 
 interface TeacherFormValue {
   teacherName: string;
@@ -30,10 +31,14 @@ interface TeacherFormValue {
   templateUrl: './teacher-form.html',
   styleUrl: './teacher-form.scss',
 })
-export class TeacherForm {
+export class TeacherForm implements OnInit {
   private readonly teacherService = inject(TeacherService);
   private readonly snackbar = inject(Snackbar);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  readonly isEditMode = signal(false);
+  readonly teacherId = signal<number | null>(null);
+  readonly loading = signal(false);
   readonly submitted = signal(false);
   readonly saving = signal(false);
   readonly teacherModel = signal<TeacherFormValue>({
@@ -60,9 +65,6 @@ export class TeacherForm {
     validate(path.teacherSurname, (context) => context.value().trim() ? undefined : { kind: 'whitespace', message: 'Surname cannot be blank.' });
     required(path.teacherEmail);
     email(path.teacherEmail);
-    required(path.teacherPassword);
-    minLength(path.teacherPassword, 8);
-    validate(path.teacherPassword, (context) => context.value().trim() ? undefined : { kind: 'whitespace', message: 'Password cannot be blank.' });
     required(path.teacherPhone);
     pattern(path.teacherPhone, /^\+?[0-9]{10,15}$/);
     required(path.teacherGender);
@@ -84,6 +86,35 @@ export class TeacherForm {
     pattern(path.teacherImage, /^https?:\/\/.+/i);
   });
 
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    if (!Number.isInteger(id) || id <= 0) return;
+
+    this.isEditMode.set(true);
+    this.teacherId.set(id);
+    this.loading.set(true);
+    this.teacherService.getAllTeachers().subscribe({
+      next: (response) => {
+        const teachers = Array.isArray(response) ? response : response.data;
+        const teacher = teachers.find((item) => item.teacherId === id);
+        if (!teacher) {
+          this.snackbar.openSnackbar('Teacher not found.');
+          this.router.navigate(['/teachers']);
+          return;
+        }
+        this.teacherModel.set({
+          ...teacher,
+          teacherPassword: '',
+        });
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loading.set(false);
+        this.snackbar.openSnackbar('Unable to load teacher. Please try again.');
+      },
+    });
+  }
+
   submit(event: Event): void {
     event.preventDefault();
     this.submitted.set(true);
@@ -93,10 +124,15 @@ export class TeacherForm {
 
     const teacher = this.teacherModel();
     if (teacher.teacherExperience === null) return;
+    if (!this.isEditMode() && teacher.teacherPassword.trim().length < 8) {
+      this.snackbar.openSnackbar('Password is required and must contain at least 8 characters.');
+      return;
+    }
 
     this.saving.set(true);
-    this.teacherService.addTeacher({
-      ...teacher,
+    const { teacherPassword, ...profileData } = teacher;
+    const teacherData = {
+      ...profileData,
       teacherName: teacher.teacherName.trim(),
       teacherSurname: teacher.teacherSurname.trim(),
       teacherEmail: teacher.teacherEmail.trim(),
@@ -107,14 +143,24 @@ export class TeacherForm {
       teacherSpecialization: teacher.teacherSpecialization.trim(),
       teacherAddress: teacher.teacherAddress.trim(),
       teacherImage: teacher.teacherImage.trim(),
-    }).subscribe({
+    };
+    const request = this.isEditMode() && this.teacherId() !== null
+      ? this.teacherService.updateTeacher({ ...teacherData, teacherId: this.teacherId()! })
+      : this.teacherService.addTeacher({ ...teacherData, teacherPassword: teacherPassword.trim() } as IteacherRequest);
+
+    request.subscribe({
       next: (response) => {
-        this.snackbar.openSnackbar(response.message || 'Teacher created successfully.');
-        this.router.navigate(['/teacher']);
+        if (!response.success) {
+          this.snackbar.openSnackbar(response.message || 'Unable to save teacher. Please try again.');
+          this.saving.set(false);
+          return;
+        }
+        this.snackbar.openSnackbar(response.message || (this.isEditMode() ? 'Teacher updated successfully.' : 'Teacher created successfully.'));
+        this.router.navigate(this.isEditMode() ? ['/teacher', this.teacherId()] : ['/teacher']);
       },
       error: (error: HttpErrorResponse) => {
         const message = (error.error as { message?: string } | null)?.message;
-        this.snackbar.openSnackbar(message || 'Unable to create teacher. Please try again.');
+        this.snackbar.openSnackbar(message || `Unable to ${this.isEditMode() ? 'update' : 'create'} teacher. Please try again.`);
         this.saving.set(false);
       },
     });
