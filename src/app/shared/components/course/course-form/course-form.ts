@@ -7,9 +7,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CourseService } from '../../../service/course-service';
-import { Router } from '@angular/router';
 interface CourseFormValue {
   teacherId: number | null;
   courseName: string;
@@ -102,7 +101,7 @@ export class CourseForm implements OnInit {
 
     this.saving.set(true);
     this.submitError.set('');
-    this.courseService.createCourse({
+    const courseData = {
       courseName: course.courseName.trim(),
       courseDescription: course.courseDescription.trim(),
       courseDuration: duration,
@@ -112,7 +111,8 @@ export class CourseForm implements OnInit {
       courseIsActive: course.courseIsActive,
       courseImage: course.courseImage.trim(),
       teacherId: course.teacherId,
-    }).subscribe({
+    };
+    this.courseService.createCourse(courseData).subscribe({
       next: (response) => {
         this.courseService.lastCreatedCourse.set(response.data);
         this.router.navigate(['/courses']);

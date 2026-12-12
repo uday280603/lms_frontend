@@ -2,12 +2,12 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CourseService } from '../../../service/course-service';
 import { Icourse } from '../../../model/Icourse';
-import {MatButtonModule} from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';
 @Component({
   selector: 'app-course-dashboard',
   templateUrl: './course-dashboard.html',
   styleUrl: './course-dashboard.scss',
-  imports: [RouterLink,MatButtonModule],
+  imports: [RouterLink, MatButtonModule],
 })
 export class CourseDashboard implements OnInit {
   private readonly courseService = inject(CourseService);

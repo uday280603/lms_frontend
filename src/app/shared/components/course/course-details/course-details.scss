@@ -1,0 +1,35 @@
+:host { display: block; color: #0f172a; }
+
+.details-container { width: 100%; max-width: 1200px; margin: 28px auto; padding: 20px; box-sizing: border-box; }
+.course-card { overflow: hidden; border: 1px solid #bae6fd; border-radius: 16px; box-shadow: 0 5px 16px rgb(15 23 42 / 7%); }
+.course-header { display: flex; align-items: center; gap: 18px; padding: 26px; background: linear-gradient(120deg, #7dd3fc, #bae6fd); border-bottom: 4px solid #0284c7; }
+.course-mark { display: grid; width: 74px; height: 74px; flex: 0 0 74px; place-items: center; border: 3px solid #fff; border-radius: 50%; background: #0284c7; color: #fff; font-size: 30px; font-weight: 700; }
+.course-header h1 { margin: 0 0 5px; font-size: 26px; }
+.course-header p { margin: 0 0 8px; color: #334155; }
+.status { display: inline-block; padding: 5px 10px; border-radius: 999px; background: #fee2e2; color: #b91c1c; font-size: 13px; font-weight: 600; }
+.status.active { background: #dcfce7; color: #15803d; }
+.section-title { margin: 4px 0 18px; font-size: 20px; }
+.details-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.detail-item { display: flex; min-width: 0; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #bae6fd; border-radius: 12px; background: #f8fcff; }
+.detail-item span { color: #475569; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.detail-item strong { overflow-wrap: anywhere; }
+.description-item { grid-column: 1 / -1; }
+.card-actions { justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid #e2e8f0; }
+.card-actions a, .card-actions button { border-radius: 8px; }
+.message { padding: 24px; text-align: center; }
+.error-message { color: #991b1b; }
+
+@media (max-width: 700px) {
+  .details-container { margin: 16px auto; padding: 12px; }
+  .course-header { padding: 20px; }
+  .course-mark { width: 62px; height: 62px; flex-basis: 62px; }
+  .details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .details-grid { grid-template-columns: 1fr; }
+  .description-item { grid-column: auto; }
+  .card-actions { flex-direction: column; align-items: stretch; }
+  .card-actions a, .card-actions button { width: 100%; }
+}
