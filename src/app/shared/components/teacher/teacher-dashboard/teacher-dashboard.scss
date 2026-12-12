@@ -47,6 +47,71 @@
 
 .add-btn:hover { background: #0369a1 !important; }
 
+.teacher-list {
+  overflow: hidden;
+  border: 1px solid #dbe3ed;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 5%);
+}
+
+.teacher-list h2 {
+  margin: 0;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 18px;
+}
+
+.table-wrapper { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 14px 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  color: #475569;
+  background: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+tbody tr:last-child td { border-bottom: 0; }
+td a { color: #1d4ed8; text-underline-offset: 3px; }
+td a:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 3px; }
+.teacher-image, .image-placeholder {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.teacher-image { object-fit: cover; }
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  color: #1e3a8a;
+  background: #dbeafe;
+  font-weight: 700;
+}
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #9f1239;
+  background: #ffe4e6;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-badge.active { color: #166534; background: #dcfce7; }
+.status-message, .empty-state { padding: 20px 22px; color: #475569; }
+.error-message { color: #b91c1c; }
+
 @media (max-width: 768px) {
   .dashboard-container { padding: 12px; }
 }
