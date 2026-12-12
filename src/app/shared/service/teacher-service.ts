@@ -20,6 +20,12 @@ export class TeacherService {
     });
   }
 
+  searchTeachers(field: string, value: string) {
+    return this.http.get<IApiResponse<Iteacher[]>>(`${this.baseUrl}/search`, {
+      params: { field, value },
+    });
+  }
+
   addTeacher(teacher: IteacherRequest) {
     return this.http.post<IApiResponse<Iteacher>>(`${this.baseUrl}/add`, teacher);
   }
