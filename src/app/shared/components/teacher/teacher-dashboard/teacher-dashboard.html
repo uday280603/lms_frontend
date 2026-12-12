@@ -1,72 +1,170 @@
-<main class="dashboard-container">
-  <header class="dashboard-header">
+<div class="dashboard-container">
+
+  <div class="dashboard-header">
     <div>
-      <h1>Teacher Dashboard</h1>
+      <h2>Teacher Dashboard</h2>
       <p>Manage and view all teachers</p>
     </div>
-    <button routerLink="/teacher/add" mat-raised-button class="add-btn" type="button">+ Add Teacher</button>
-  </header>
 
-  <section class="teacher-list" aria-labelledby="teacher-list-title">
-    <h2 id="teacher-list-title">Teachers</h2>
+    <button mat-raised-button class="add-btn" type="button" routerLink="/teacher/add">
+      + Add Teacher
+    </button>
+  </div>
 
-    @if (totalElements() > 0) {
-      <!-- Rendered outside the loading branch so keyboard focus and the live region survive page changes. -->
-      <nav class="pagination" aria-label="Teacher list pages" [attr.aria-busy]="loading()">
-        <span class="page-summary" aria-live="polite">
-          Showing {{ firstItem() }}–{{ lastItem() }} of {{ totalElements() }} teachers
-        </span>
-        <div class="page-controls">
-          <button mat-button type="button" (click)="previousPage()" [disabled]="loading() || isFirstPage()" disabledInteractive aria-label="Previous page">Previous</button>
-          <span>Page {{ currentPage() + 1 }} of {{ totalPages() }}</span>
-          <button mat-button type="button" (click)="nextPage()" [disabled]="loading() || isLastPage()" disabledInteractive aria-label="Next page">Next</button>
+  <!-- Search Section -->
+  <div class="card w-100 mb-4">
+    <div class="card-body">
+      <div class="row">
+
+        <!-- Search Dropdown -->
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Search By</mat-label>
+
+            <mat-select
+              [value]="searchField()"
+              (selectionChange)="onSearchFieldChange($event.value)"
+            >
+              <mat-option value="Name">Name</mat-option>
+              <mat-option value="Email">Email</mat-option>
+              <mat-option value="Specialization">Specialization</mat-option>
+            </mat-select>
+
+          </mat-form-field>
         </div>
-      </nav>
-    }
+
+        <!-- Search Input -->
+        <div class="col-md-8">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Enter search value</mat-label>
+
+            <input
+              matInput
+              type="text"
+              [value]="searchValue()"
+              (input)="onSearchInput($event)"
+              placeholder="Type to search..."
+            />
+
+            <button
+              matSuffix
+              mat-icon-button
+              type="button"
+              aria-label="Clear search"
+              (click)="clearSearch()"
+            >
+              <mat-icon>close</mat-icon>
+            </button>
+
+          </mat-form-field>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  @if (!isSearching() && totalPages() > 0) {
+    <!-- Kept outside the loading branch so keyboard focus survives page changes. -->
+    <nav class="pagination-container" aria-label="Teacher list pages" [attr.aria-busy]="loading()">
+
+      <button
+        mat-raised-button
+        class="page-btn"
+        type="button"
+        (click)="previousPage()"
+        [disabled]="loading() || isFirstPage()"
+        disabledInteractive
+        aria-label="Previous page"
+      >
+        Previous
+      </button>
+
+      <span class="page-number" aria-live="polite">
+        Page {{ currentPage() + 1 }} / {{ totalPages() }}
+        <span class="total-count">· {{ totalElements() }} teachers</span>
+      </span>
+
+      <button
+        mat-raised-button
+        class="page-btn"
+        type="button"
+        (click)="nextPage()"
+        [disabled]="loading() || isLastPage()"
+        disabledInteractive
+        aria-label="Next page"
+      >
+        Next
+      </button>
+
+    </nav>
+  }
+
+  <!-- Teacher List -->
+  <div class="teacher-list">
 
     @if (loading()) {
-      <p class="status-message" role="status">Loading teachers…</p>
+      <div class="empty-state" role="status">Loading teachers…</div>
     } @else if (loadError()) {
-      <p class="status-message error-message" role="alert">Unable to load teachers. Please try again later.</p>
+      <div class="empty-state error-state" role="alert">Unable to load teachers. Please try again later.</div>
     } @else {
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Photo</th>
-              <th scope="col">Name</th>
-              <th scope="col">Email</th>
-              <th scope="col">Phone number</th>
-              <th scope="col">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (teacher of teachers(); track teacher.teacherId) {
-              <tr>
-                <td>
-                  @if (teacher.teacherImage) {
-                    <img class="teacher-image" [src]="teacher.teacherImage" [alt]="teacher.teacherName + ' ' + teacher.teacherSurname" />
-                  } @else {
-                    <span class="image-placeholder" aria-hidden="true">{{ teacher.teacherName.charAt(0) }}</span>
-                  }
-                </td>
-                <td>{{ teacher.teacherName }} {{ teacher.teacherSurname }}</td>
-                <td><a [href]="'mailto:' + teacher.teacherEmail">{{ teacher.teacherEmail }}</a></td>
-                <td><a [href]="'tel:' + teacher.teacherPhone">{{ teacher.teacherPhone }}</a></td>
-                <td>
-                  <span class="status-badge" [class.active]="teacher.teacherIsActive">
-                    {{ teacher.teacherIsActive ? 'Active' : 'Inactive' }}
-                  </span>
-                </td>
-              </tr>
-            } @empty {
-              <tr>
-                <td colspan="5" class="empty-state">No teachers found.</td>
-              </tr>
+      @for (teacher of teachers(); track teacher.teacherId) {
+
+        <div class="teacher-row">
+
+          <div class="teacher-info">
+
+            <div class="teacher-avatar">
+              @if (teacher.teacherImage) {
+                <img [src]="teacher.teacherImage" [alt]="teacher.teacherName + ' ' + teacher.teacherSurname" />
+              } @else {
+                <span class="avatar-placeholder" aria-hidden="true">{{ teacher.teacherName.charAt(0) }}</span>
+              }
+            </div>
+
+            <div class="teacher-details">
+              <h3>
+                {{ teacher.teacherName }}
+                {{ teacher.teacherSurname }}
+              </h3>
+
+              <span>Teacher ID: {{ teacher.teacherId }}</span>
+              <a [href]="'mailto:' + teacher.teacherEmail">{{ teacher.teacherEmail }}</a>
+            </div>
+
+          </div>
+
+          <div class="teacher-meta">
+
+            @if (teacher.teacherSpecialization) {
+              <span class="subject-badge">
+                {{ teacher.teacherSpecialization }}
+              </span>
             }
-          </tbody>
-        </table>
-      </div>
+
+            <span class="experience-badge">
+              {{ teacher.teacherExperience }} yrs exp
+            </span>
+
+            <span
+              class="status-badge"
+              [class.active]="teacher.teacherIsActive"
+            >
+              {{ teacher.teacherIsActive ? 'Active' : 'Inactive' }}
+            </span>
+
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <div class="empty-state">
+          No teachers found.
+        </div>
+
+      }
     }
-  </section>
-</main>
+
+  </div>
+
+</div>
