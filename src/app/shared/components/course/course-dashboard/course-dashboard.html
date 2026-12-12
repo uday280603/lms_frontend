@@ -1,11 +1,10 @@
 <main class="dashboard-container">
   <header class="dashboard-header">
     <div>
-      <p class="eyebrow">COURSE MANAGEMENT</p>
-      <h1>Courses</h1>
-      <p>Browse and manage your learning programs.</p>
+      <h2>Course Dashboard</h2>
+      <p>Manage and view all courses</p>
     </div>
-    <a class="browse-btn" routerLink="/courses/add">Add course</a>
+    <a mat-raised-button class="add-btn" routerLink="/courses/add">+ Add Course</a>
   </header>
 
   @if (loadError()) {
@@ -20,7 +19,7 @@
     <section class="empty-state">
       <h2>No courses yet</h2>
       <p>Create a course to see it listed here.</p>
-      <a class="browse-btn" routerLink="/courses/add">Create a course</a>
+      <a mat-raised-button class="add-btn" routerLink="/courses/add">Create a course</a>
     </section>
   } @else {
     <section class="course-list" aria-label="Course list">
@@ -46,7 +45,7 @@
                 </span>
               </div>
 
-              <button matButton="outlined" >see details</button>
+              <a mat-raised-button class="details-btn" [routerLink]="['/courses', course.courseId]">See Details</a>
             </div>
           </article>
       }

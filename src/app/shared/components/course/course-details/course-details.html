@@ -1,0 +1,44 @@
+<main class="details-container">
+  @if (loading()) {
+    <p class="message" role="status">Loading course details...</p>
+  } @else if (loadError()) {
+    <p class="message error-message" role="alert">Unable to load course details. Please try again later.</p>
+  } @else if (notFound()) {
+    <section class="message" role="status">
+      <p>Course not found.</p>
+      <a mat-raised-button routerLink="/courses">Back to Courses</a>
+    </section>
+  } @else if (course(); as item) {
+    <mat-card class="course-card">
+      <header class="course-header">
+        <div class="course-mark" aria-hidden="true">{{ item.courseName.charAt(0).toUpperCase() }}</div>
+        <div>
+          <h1>{{ item.courseName }}</h1>
+          <p>Course Details</p>
+          <span class="status" [class.active]="item.courseIsActive">
+            {{ item.courseIsActive ? 'Active Course' : 'Inactive Course' }}
+          </span>
+        </div>
+      </header>
+
+      <mat-card-content>
+        <h2 class="section-title">Course Information</h2>
+        <div class="details-grid">
+          <div class="detail-item"><span>Course ID</span><strong>{{ item.courseId }}</strong></div>
+          <div class="detail-item"><span>Category</span><strong>{{ item.courseCategory }}</strong></div>
+          <div class="detail-item"><span>Level</span><strong>{{ item.courseLevel }}</strong></div>
+          <div class="detail-item"><span>Duration</span><strong>{{ item.courseDuration }} months</strong></div>
+          <div class="detail-item"><span>Fee</span><strong>₹{{ item.courseFee }}</strong></div>
+          <div class="detail-item"><span>Teacher ID</span><strong>{{ item.teacherId }}</strong></div>
+          <div class="detail-item description-item"><span>Description</span><strong>{{ item.courseDescription }}</strong></div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions class="card-actions">
+        <button mat-raised-button type="button">Edit</button>
+        <button mat-raised-button type="button">Remove</button>
+        <a mat-raised-button routerLink="/courses">Back to Courses</a>
+      </mat-card-actions>
+    </mat-card>
+  }
+</main>
