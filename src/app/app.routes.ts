@@ -6,6 +6,7 @@ import { StudentDetails } from './shared/components/student/student-details/stud
 import { StudentForm } from './shared/components/student/student-form/student-form';
 import { TeacherDashboard } from './shared/components/teacher/teacher-dashboard/teacher-dashboard';
 import { Contact } from './shared/components/contact/contact';
+import { CourseForm } from './shared/components/course/course-form/course-form';
 
 export const routes: Routes = [
   {
@@ -47,6 +48,10 @@ export const routes: Routes = [
   {
     path: 'courses',
     loadComponent: () => import('./shared/components/course/course-dashboard/course-dashboard').then((c) => c.CourseDashboard),
+  },
+  {
+     path:'courses/add',
+     component:CourseForm
   },
 
   {

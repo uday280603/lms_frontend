@@ -1,18 +1,113 @@
-<div class="page-header">
-  <div class="header-content">
-
-    <div class="breadcrumb">
-      COURSE MANAGEMENT <span>/</span> NEW COURSE
+<main class="form-page">
+  <header class="page-banner">
+    <div class="banner-copy">
+      <p class="eyebrow">COURSE MANAGEMENT <span aria-hidden="true">/</span> NEW COURSE</p>
+      <h1>Create a new course</h1>
+      <p class="banner-description">Add course details and information to your learning management system.</p>
     </div>
+    <div class="teacher-mark" aria-hidden="true">C</div>
+  </header>
 
-    <h1>Create a new course</h1>
+  <section class="form-card" aria-labelledby="course-form-title">
+    <header class="form-card-header">
+      <div>
+        <span class="form-kicker">NEW COURSE</span>
+        <h2 id="course-form-title">Course information</h2>
+        <p>Complete the course details below.</p>
+      </div>
+      <a class="back-link" routerLink="/courses"><span aria-hidden="true">←</span> Back to courses</a>
+    </header>
 
-    <p>Add course details and information to your learning management system.</p>
+    <form (submit)="submit($event)" novalidate>
+      <section class="form-section" aria-labelledby="course-details-heading">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">01</span>
+          <div>
+            <h3 id="course-details-heading">Course details</h3>
+            <p>Course name, description and learning information</p>
+          </div>
+        </div>
 
-  </div>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Course name</mat-label>
+            <input matInput autocomplete="off" [formField]="courseForm.courseName" />
+            @if (courseForm.courseName().touched() && courseForm.courseName().invalid()) {
+              <mat-error>Enter a course name with at least 2 characters.</mat-error>
+            }
+          </mat-form-field>
 
-  <div class="header-decoration">
-    <div class="circle"></div>
-    <div class="teacher-icon">C</div>
-  </div>
-</div>
+          <mat-form-field appearance="outline">
+            <mat-label>Course duration</mat-label>
+            <input matInput placeholder="e.g. 6 Months" [formField]="courseForm.courseDuration" />
+            @if (courseForm.courseDuration().touched() && courseForm.courseDuration().invalid()) {
+              <mat-error>Enter the course duration.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Course description</mat-label>
+            <textarea matInput rows="4" [formField]="courseForm.courseDescription"></textarea>
+            @if (courseForm.courseDescription().touched() && courseForm.courseDescription().invalid()) {
+              <mat-error>Enter a course description with at least 10 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Course fee</mat-label>
+            <input matInput type="number" min="0" step="0.01" [formField]="courseForm.courseFee" />
+            <span matTextPrefix>$&nbsp;</span>
+            @if (courseForm.courseFee().touched() && courseForm.courseFee().invalid()) {
+              <mat-error>Enter a fee of zero or more.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <input matInput placeholder="e.g. Programming" [formField]="courseForm.courseCategory" />
+            @if (courseForm.courseCategory().touched() && courseForm.courseCategory().invalid()) {
+              <mat-error>Enter a course category.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Level</mat-label>
+            <mat-select [formField]="courseForm.courseLevel">
+              <mat-option value="Beginner">Beginner</mat-option>
+              <mat-option value="Intermediate">Intermediate</mat-option>
+              <mat-option value="Advanced">Advanced</mat-option>
+            </mat-select>
+            @if (courseForm.courseLevel().touched() && courseForm.courseLevel().invalid()) {
+              <mat-error>Select a course level.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Course image reference</mat-label>
+            <input matInput placeholder="Image name or stored reference" [formField]="courseForm.courseImage" />
+            @if (courseForm.courseImage().touched() && courseForm.courseImage().invalid()) {
+              <mat-error>Enter an image name or stored reference.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Course status</mat-label>
+            <mat-select [formField]="courseForm.courseIsActive">
+              <mat-option [value]="true">Active</mat-option>
+              <mat-option [value]="false">Inactive</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </section>
+
+      @if (submitted() && courseForm().invalid()) {
+        <p class="form-error" role="alert">Please complete all course fields before continuing.</p>
+      }
+
+      <footer class="form-actions">
+        <a mat-button class="cancel-action" routerLink="/courses">Cancel</a>
+        <button mat-raised-button class="primary-action" type="submit">Create Course</button>
+      </footer>
+    </form>
+  </section>
+</main>
