@@ -2,6 +2,7 @@ import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { IApiResponse } from '../model/IApiResponse';
+import { IPage } from '../model/IPage';
 import { Iteacher, IteacherRequest } from '../model/Iteacher';
 
 @Service()
@@ -11,6 +12,12 @@ export class TeacherService {
 
   getAllTeachers() {
     return this.http.get<IApiResponse<Iteacher[]> | Iteacher[]>(this.baseUrl);
+  }
+
+  getTeachersByPage(page: number, size: number) {
+    return this.http.get<IApiResponse<IPage<Iteacher>>>(`${this.baseUrl}/pagination`, {
+      params: { page, size },
+    });
   }
 
   addTeacher(teacher: IteacherRequest) {

@@ -10,6 +10,20 @@
   <section class="teacher-list" aria-labelledby="teacher-list-title">
     <h2 id="teacher-list-title">Teachers</h2>
 
+    @if (totalElements() > 0) {
+      <!-- Rendered outside the loading branch so keyboard focus and the live region survive page changes. -->
+      <nav class="pagination" aria-label="Teacher list pages" [attr.aria-busy]="loading()">
+        <span class="page-summary" aria-live="polite">
+          Showing {{ firstItem() }}–{{ lastItem() }} of {{ totalElements() }} teachers
+        </span>
+        <div class="page-controls">
+          <button mat-button type="button" (click)="previousPage()" [disabled]="loading() || isFirstPage()" disabledInteractive aria-label="Previous page">Previous</button>
+          <span>Page {{ currentPage() + 1 }} of {{ totalPages() }}</span>
+          <button mat-button type="button" (click)="nextPage()" [disabled]="loading() || isLastPage()" disabledInteractive aria-label="Next page">Next</button>
+        </div>
+      </nav>
+    }
+
     @if (loading()) {
       <p class="status-message" role="status">Loading teachers…</p>
     } @else if (loadError()) {
