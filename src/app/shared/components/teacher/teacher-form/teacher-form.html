@@ -1,9 +1,9 @@
 <main class="form-page">
   <header class="page-banner">
     <div class="banner-copy">
-      <p class="eyebrow">TEACHER MANAGEMENT <span aria-hidden="true">/</span> NEW PROFILE</p>
-      <h1>Create a new teacher</h1>
-      <p class="banner-description">Add personal and professional details to your teaching team.</p>
+      <p class="eyebrow">TEACHER MANAGEMENT <span aria-hidden="true">/</span> {{ isEditMode() ? 'EDIT PROFILE' : 'NEW PROFILE' }}</p>
+      <h1>{{ isEditMode() ? 'Update teacher profile' : 'Create a new teacher' }}</h1>
+      <p class="banner-description">{{ isEditMode() ? 'Edit personal and professional details.' : 'Add personal and professional details to your teaching team.' }}</p>
     </div>
     <div class="teacher-mark" aria-hidden="true">T</div>
   </header>
@@ -11,15 +11,18 @@
   <section class="form-card" aria-labelledby="teacher-form-title">
     <header class="form-card-header">
       <div>
-        <span class="form-kicker">NEW TEACHER PROFILE</span>
+        <span class="form-kicker">{{ isEditMode() ? 'EDIT TEACHER PROFILE' : 'NEW TEACHER PROFILE' }}</span>
         <h2 id="teacher-form-title">Teacher information</h2>
-        <p>Fields marked as required must be completed before you can create the profile.</p>
+        <p>Fields marked as required must be completed before you can {{ isEditMode() ? 'update' : 'create' }} the profile.</p>
       </div>
       <a class="back-link" routerLink="/teacher">
         <span aria-hidden="true">←</span> Back to teachers
       </a>
     </header>
 
+    @if (loading()) {
+      <p role="status" class="form-error">Loading teacher details…</p>
+    } @else {
     <form (submit)="submit($event)" novalidate>
       <section class="form-section" aria-labelledby="personal-heading">
         <div class="section-heading">
@@ -38,7 +41,6 @@
               <mat-error>Enter a name with at least 2 characters.</mat-error>
             }
           </mat-form-field>
-
           <mat-form-field appearance="outline">
             <mat-label>Surname</mat-label>
             <input matInput autocomplete="family-name" [formField]="teacherForm.teacherSurname" />
@@ -55,13 +57,15 @@
             }
           </mat-form-field>
 
+          @if (!isEditMode()) {
           <mat-form-field appearance="outline">
             <mat-label>Password</mat-label>
             <input matInput type="password" autocomplete="new-password" [formField]="teacherForm.teacherPassword" />
-            @if (teacherForm.teacherPassword().touched() && teacherForm.teacherPassword().invalid()) {
-              <mat-error>Password is required and must contain at least 8 characters.</mat-error>
+            @if (teacherForm.teacherPassword().touched() && teacherModel().teacherPassword.trim().length < 8) {
+              <mat-error>Password must contain at least 8 characters.</mat-error>
             }
           </mat-form-field>
+          }
 
           <mat-form-field appearance="outline">
             <mat-label>Phone number</mat-label>
@@ -163,10 +167,11 @@
 
       <footer class="form-actions">
         <a mat-button class="cancel-action" routerLink="/teacher">Cancel</a>
-        <button mat-raised-button class="primary-action" type="submit" [disabled]="saving()">
-          {{ saving() ? 'Creating…' : 'Create Teacher' }}
+        <button mat-raised-button class="primary-action" type="submit" [disabled]="saving() || loading()">
+          {{ saving() ? (isEditMode() ? 'Updating…' : 'Creating…') : (isEditMode() ? 'Update Teacher' : 'Create Teacher') }}
         </button>
       </footer>
     </form>
+    }
   </section>
 </main>
