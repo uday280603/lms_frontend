@@ -44,7 +44,7 @@
 
       <mat-card-actions class="card-actions">
         <a mat-raised-button [routerLink]="['/teacher', item.teacherId, 'edit']">Edit</a>
-        <a mat-raised-button >Delete</a>
+        <button mat-raised-button type="button" (click)="onRemoveTeacher(item.teacherId)">Delete</button>
         <a mat-raised-button routerLink="/teachers">Back to Teachers</a>
       </mat-card-actions>
     </mat-card>

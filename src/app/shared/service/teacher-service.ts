@@ -34,4 +34,8 @@ export class TeacherService {
     return this.http.put<IApiResponse<Iteacher>>(`${this.baseUrl}/update/${teacher.teacherId}`, teacher);
   }
 
+  deleteTeacher(teacherId: number) {
+    return this.http.delete<IApiResponse<Iteacher>>(`${this.baseUrl}/delete/${teacherId}`);
+  }
+
 }
