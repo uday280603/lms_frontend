@@ -1,4 +1,4 @@
-<main class="form-page">
+﻿<main class="form-page">
   <header class="page-banner">
     <div class="banner-copy">
       <p class="eyebrow">COURSE MANAGEMENT <span aria-hidden="true">/</span> NEW COURSE</p>
@@ -29,6 +29,25 @@
         </div>
 
         <div class="form-grid">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Assign teacher</mat-label>
+            <mat-select [formField]="courseForm.teacherId">
+              @for (teacher of teachers(); track teacher.teacherId) {
+                <mat-option [value]="teacher.teacherId">{{ teacher.teacherName }} {{ teacher.teacherSurname }}</mat-option>
+              }
+            </mat-select>
+            @if (courseForm.teacherId().touched() && courseForm.teacherId().invalid()) {
+              <mat-error>Select a teacher for this course.</mat-error>
+            }
+            @if (teachersLoading()) {
+              <mat-hint>Loading active teachers…</mat-hint>
+            } @else if (teachersLoadError()) {
+              <mat-hint>Teachers could not be loaded. Refresh the page to try again.</mat-hint>
+            } @else if (teachers().length === 0) {
+              <mat-hint>No active teachers are available to assign.</mat-hint>
+            }
+          </mat-form-field>
+
           <mat-form-field appearance="outline">
             <mat-label>Course name</mat-label>
             <input matInput autocomplete="off" [formField]="courseForm.courseName" />
@@ -55,8 +74,8 @@
 
           <mat-form-field appearance="outline">
             <mat-label>Course fee</mat-label>
-            <input matInput type="number" min="0" step="0.01" [formField]="courseForm.courseFee" />
-            <span matTextPrefix>$&nbsp;</span>
+            <input matInput type="number" step="0.01" [formField]="courseForm.courseFee" />
+            <span matTextPrefix>₹&nbsp;</span>
             @if (courseForm.courseFee().touched() && courseForm.courseFee().invalid()) {
               <mat-error>Enter a fee of zero or more.</mat-error>
             }
@@ -103,11 +122,17 @@
       @if (submitted() && courseForm().invalid()) {
         <p class="form-error" role="alert">Please complete all course fields before continuing.</p>
       }
+      @if (submitError()) {
+        <p class="form-error" role="alert">{{ submitError() }}</p>
+      }
 
       <footer class="form-actions">
         <a mat-button class="cancel-action" routerLink="/courses">Cancel</a>
-        <button mat-raised-button class="primary-action" type="submit">Create Course</button>
+        <button mat-raised-button class="primary-action" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Creating…' : 'Create Course' }}
+        </button>
       </footer>
     </form>
   </section>
 </main>
+
