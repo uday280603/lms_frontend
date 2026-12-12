@@ -1,0 +1,351 @@
+:host {
+  display: block;
+  min-height: calc(100vh - 68px);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgb(125 211 252 / 22%), transparent 34%),
+    #f8fbff;
+}
+
+.form-page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 38px auto 56px;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.page-banner {
+  position: relative;
+  display: flex;
+  min-height: 190px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  padding: 34px 42px;
+  border-bottom: 5px solid #0284c7;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #7dd3fc 0%, #bae6fd 58%, #e0f2fe 100%);
+  box-sizing: border-box;
+}
+
+.page-banner::after {
+  position: absolute;
+  right: 105px;
+  bottom: -120px;
+  width: 290px;
+  height: 290px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgb(255 255 255 / 13%), 0 0 0 58px rgb(255 255 255 / 10%);
+  content: '';
+  pointer-events: none;
+}
+
+.banner-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow,
+.form-kicker {
+  color: #075985;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+}
+
+.eyebrow span {
+  padding: 0 5px;
+  color: #0369a1;
+}
+
+.page-banner h1 {
+  margin: 0 0 9px;
+  color: #0f172a;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.banner-description {
+  margin: 0;
+  color: #334155;
+  font-size: 16px;
+}
+
+.teacher-mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 82px;
+  height: 82px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 58%);
+  box-shadow: 0 12px 24px rgb(3 105 161 / 13%);
+  color: #314181;
+  font-size: 36px;
+  font-weight: 800;
+  transform: rotate(5deg);
+}
+
+.form-card {
+  margin-top: 24px;
+  padding: 34px 38px 28px;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgb(15 23 42 / 7%);
+}
+
+.form-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.form-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.form-card-header h2 {
+  margin: 0 0 7px;
+  color: #0f172a;
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.form-card-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.back-link {
+  display: inline-flex;
+  min-height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid #bae6fd;
+  border-radius: 9px;
+  color: #075985;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.back-link:hover {
+  border-color: #7dd3fc;
+  background: #f0f9ff;
+}
+
+.back-link:focus-visible,
+.form-actions a:focus-visible,
+.form-actions button:focus-visible {
+  outline: 3px solid #0ea5e9;
+  outline-offset: 3px;
+}
+
+.form-section {
+  padding: 26px 0 8px;
+}
+
+.form-section + .form-section {
+  margin-top: 14px;
+  border-top: 1px solid #eaf0f7;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 17px;
+}
+
+.section-number {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #bae6fd;
+  border-radius: 11px;
+  background: #f0f9ff;
+  color: #0369a1;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.section-heading h3 {
+  margin: 0 0 3px;
+  color: #172554;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 3px;
+  padding-left: 49px;
+}
+
+.form-grid mat-form-field {
+  width: 100%;
+}
+
+.form-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.form-error {
+  margin: 6px 0 16px 49px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 13px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cancel-action {
+  min-height: 46px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  color: #334155;
+  font-weight: 650;
+}
+
+.primary-action {
+  min-height: 46px;
+  padding: 0 23px;
+  border-radius: 9px;
+  background: #314181 !important;
+  color: #fff !important;
+  font-weight: 700;
+  box-shadow: 0 5px 12px rgb(49 65 129 / 20%);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.primary-action:hover:not(:disabled) {
+  background: #25295f !important;
+  transform: translateY(-1px);
+}
+
+.primary-action:disabled {
+  opacity: 0.72;
+}
+
+@media (max-width: 700px) {
+  .form-page {
+    margin-top: 24px;
+    padding: 0 16px;
+  }
+
+  .page-banner {
+    min-height: 165px;
+    padding: 27px 25px;
+  }
+
+  .teacher-mark {
+    width: 62px;
+    height: 62px;
+    border-radius: 19px;
+    font-size: 29px;
+  }
+
+  .form-card {
+    padding: 26px 24px 22px;
+  }
+
+  .form-card-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .form-grid {
+    padding-left: 0;
+  }
+
+  .form-error {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .page-banner {
+    align-items: flex-start;
+    padding: 23px 20px;
+  }
+
+  .page-banner h1 {
+    max-width: 250px;
+    font-size: 30px;
+  }
+
+  .banner-description {
+    max-width: 270px;
+    font-size: 14px;
+  }
+
+  .teacher-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    font-size: 23px;
+  }
+
+  .form-card {
+    padding: 23px 17px 19px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid .full-width {
+    grid-column: auto;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions a,
+  .form-actions button {
+    width: 100%;
+  }
+}
