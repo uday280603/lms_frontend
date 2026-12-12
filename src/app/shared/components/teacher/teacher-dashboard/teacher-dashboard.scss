@@ -1,14 +1,8 @@
-:host {
-  display: block;
-  color: #0f172a;
-  font-family: Roboto, Arial, sans-serif;
-}
-
 .dashboard-container {
   width: 100%;
-  max-width: 1200px;
-  margin: 25px auto;
-  padding: 20px;
+  max-width: 1500px;
+  margin: 70px auto 0;
+  padding: 0 24px;
   box-sizing: border-box;
 }
 
@@ -16,43 +10,64 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  padding: 22px 25px;
-  margin-bottom: 22px;
-  border-radius: 14px;
+  gap: 16px;
+  min-height: 153px;
+  padding: 28px 38px;
+  border-radius: 16px;
   background: linear-gradient(120deg, #7dd3fc, #bae6fd);
-  border-bottom: 4px solid #0284c7;
+  border-bottom: 5px solid #0284c7;
+  box-sizing: border-box;
 }
 
 .dashboard-header h1 {
-  margin: 0 0 5px;
+  margin: 0 0 8px;
   color: #0f172a;
-  font-size: 25px;
+  font-size: 38px;
+  line-height: 1.2;
   font-weight: 700;
 }
 
 .dashboard-header p {
   margin: 0;
   color: #334155;
-  font-size: 14px;
+  font-size: 20px;
 }
 
 .add-btn {
+  min-height: 60px;
+  padding: 0 28px;
+  border-radius: 10px;
   background: #314181 !important;
   color: #fff !important;
+  font-size: 16px;
   font-weight: 600;
-  border-radius: 8px !important;
-  white-space: nowrap;
 }
 
-.add-btn:hover { background: #0369a1 !important; }
-
-@media (max-width: 768px) {
-  .dashboard-container { padding: 12px; }
+.add-btn:hover {
+  background: #25295f !important;
 }
 
-@media (max-width: 480px) {
-  .dashboard-header { flex-direction: column; align-items: flex-start; padding: 18px; }
-  .dashboard-header h1 { font-size: 21px; }
-  .add-btn { width: 100%; }
+@media (max-width: 600px) {
+  .dashboard-container {
+    margin-top: 36px;
+    padding: 0 16px;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 28px;
+  }
+
+  .dashboard-header p {
+    font-size: 16px;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
 }
