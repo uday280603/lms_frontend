@@ -169,7 +169,10 @@
   text-underline-offset: 3px;
 }
 
-.teacher-details a:focus-visible {
+.teacher-details .contact-link:focus-visible,
+.details-btn:focus-visible,
+.add-btn:focus-visible,
+.page-btn:focus-visible {
   outline: 2px solid #1d4ed8;
   outline-offset: 2px;
 }
@@ -211,6 +214,18 @@
   color: #15803d;
 }
 
+.details-btn {
+  background: #314181 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.details-btn:hover {
+  background: #25295f !important;
+}
+
 /* Empty / Loading / Error State */
 .empty-state {
   padding: 35px;
@@ -243,6 +258,15 @@
 
   .teacher-meta {
     width: 100%;
+  }
+
+  .teacher-details .contact-link,
+  .teacher-meta .status-badge {
+    display: none;
+  }
+
+  .details-btn {
+    margin-left: auto;
   }
 }
 
@@ -282,9 +306,15 @@
 
   .teacher-info {
     width: 100%;
+    min-width: 0;
   }
 
   .teacher-meta {
     gap: 7px;
+  }
+
+  .details-btn {
+    width: 100%;
+    margin: 0;
   }
 }

@@ -24,6 +24,11 @@ export const routes: Routes = [
   },
 
   {
+    path: 'teacher/:id',
+    loadComponent: () => import('./shared/components/teacher/teacher-details/teacher-details').then((c) => c.TeacherDetails),
+  },
+
+  {
     path: 'teacher',
     component: TeacherDashboard,
     pathMatch: 'full',

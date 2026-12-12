@@ -128,7 +128,8 @@
               </h3>
 
               <span>Teacher ID: {{ teacher.teacherId }}</span>
-              <a [href]="'mailto:' + teacher.teacherEmail">{{ teacher.teacherEmail }}</a>
+              <a class="contact-link" [href]="'mailto:' + teacher.teacherEmail">{{ teacher.teacherEmail }}</a>
+              <a class="contact-link" [href]="'tel:' + teacher.teacherPhone">{{ teacher.teacherPhone }}</a>
             </div>
 
           </div>
@@ -153,6 +154,14 @@
             </span>
 
           </div>
+
+          <a
+            mat-raised-button
+            class="details-btn"
+            [routerLink]="['/teacher', teacher.teacherId]"
+          >
+            See Details
+          </a>
 
         </div>
 

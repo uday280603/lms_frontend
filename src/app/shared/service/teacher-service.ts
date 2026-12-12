@@ -29,4 +29,5 @@ export class TeacherService {
   addTeacher(teacher: IteacherRequest) {
     return this.http.post<IApiResponse<Iteacher>>(`${this.baseUrl}/add`, teacher);
   }
+
 }
