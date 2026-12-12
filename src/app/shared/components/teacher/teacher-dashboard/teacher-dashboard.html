@@ -6,4 +6,18 @@
     </div>
     <button mat-raised-button class="add-btn" type="button" routerLink="add">+ Add Teacher</button>
   </header>
+ <div class="row">
+    <div class="col-md-6  mt-4 offset-md-3">
+      <label for="" class="search-box d-flex justify-content-center" >
+        <input type="search"
+               #searchInput
+               (input)="onSearch(searchInput)"
+               class="form-control mr-2" placeholder="Search teacher by name , contact  or course"
+
+
+        >
+        <button type="search"  class="btn btn-outline-primary" aria-lable="Search"><mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="search"></mat-icon></button>
+      </label>
+    </div>
+ </div>
 </main>
